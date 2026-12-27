@@ -201,7 +201,7 @@ export function Site() {
               <DuckPhoto />
               <div>
                 <h2>The robot</h2>
-                <p>It started from the open-source <a href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> by apirrone. I've been working on a new head and a battery layout, with help from an AI coding assistant.</p>
+                <p>It started from the open-source <a href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> by apirrone. I've been working on a new head and a battery layout, with help from my dad.</p>
                 <p>It runs on 14 joint targets sent 50 times a second.</p>
               </div>
             </section>
