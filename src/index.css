@@ -34,18 +34,10 @@ html {
 }
 
 body {
-  @apply bg-background text-foreground font-sans antialiased;
-  font-variant-numeric: tabular-nums;
-  background-image:
-    linear-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(var(--foreground) / 0.06) 1px, transparent 1px);
-  background-size: 34px 34px;
+  margin: 0;
 }
 
-::selection {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   html {

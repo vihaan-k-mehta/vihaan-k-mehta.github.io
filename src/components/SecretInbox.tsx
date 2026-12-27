@@ -194,7 +194,7 @@ export function SecretInbox() {
   const activeChat = chats.find((c) => c.id === activeChatID) || null;
 
   return (
-    <div className="fixed inset-0 z-[999] bg-background/98 backdrop-blur-sm flex flex-col text-foreground">
+    <div className="fixed inset-0 z-[999] bg-background backdrop-blur-sm flex flex-col text-foreground">
       <div className="flex items-center justify-end p-3 border-b border-border">
         <button
           onClick={() => setOpen(false)}
