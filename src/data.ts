@@ -24,7 +24,7 @@ export const PROJECTS: Project[] = [
   { id: "drone", when: "Science fair", name: "Emergency drone communication", kind: "software", fact: ["<2 s", "to send a call for help"], tags: ["3rd place, Synopsys", "Bluetooth Low Energy"],
     what: "Built in MIT App Inventor. Victims send their needs and location to first responders through a drone, with data delivered in under two seconds." },
   { id: "eduai", when: "7th grade", name: "EduAI", kind: "software", fact: ["7th", "grade, when I built it"], tags: ["Done", "AI"],
-    what: "An AI-powered app designed to help students learn more effectively.", links: [["Code", GH + "eduai-app"]] },
+    what: "An AI-powered app designed to help students learn more effectively." },
   { id: "bike", when: "Research", name: "Suspension lockout and trail vibration", kind: "research", fact: ["On/off", "fork lockout, compared"], tags: ["Research study", "Mountain biking"],
     what: "A study of how front-suspension lockout changes the vibration a rider feels on rough trail, logged with a handlebar-mounted accelerometer. The goals are Synopsys and then a peer-reviewed youth journal." },
   { id: "brain", when: "Research", name: "Video games and the adolescent brain", kind: "research", fact: ["Brain", "and video games"], tags: ["Done", "Psychology"],
