@@ -1,24 +1,27 @@
 import { useEffect, useState } from "react";
 import "./site.css";
-import { CUBE, MATH, PROJECTS, TKD, type Project } from "./data";
+import { Bars } from "./Bars";
+import { CUBE, PROJECTS, TKD, MATH, type Project } from "./data";
+import { Timeline } from "./Timeline";
 
 const PAGES = [
   ["home", "Home"],
-  ["projects", "Projects"],
-  ["experience", "Experience"],
-  ["taekwondo", "Taekwondo"],
+  ["experience", "Experience + Projects"],
   ["duck", "Duck robot"],
+  ["taekwondo", "Taekwondo"],
 ] as const;
 type Page = (typeof PAGES)[number][0];
 
-// Addresses from the previous version of the site still work.
-const OLD: Record<string, Page> = { awards: "experience", about: "experience" };
+// Addresses from earlier versions of the site still work.
+const OLD: Record<string, Page> = { awards: "experience", about: "experience", projects: "experience" };
 const fromHash = (): Page => {
   const h = window.location.hash.replace("#", "");
   return PAGES.find(([id]) => id === h)?.[0] ?? OLD[h] ?? "home";
 };
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
+const GITHUB = "https://github.com/vihaan-k-mehta";
+const BUSSCRIPT = "https://vihaan-k-mehta.github.io/busscript.github.io/";
 
 function traces(f: number) {
   const fs = 100, w = Math.tan((Math.PI * 2) / fs), n = 1 / (1 + Math.SQRT2 * w + w * w);
@@ -38,21 +41,33 @@ function traces(f: number) {
   return { raw, smooth };
 }
 
-function Spoon() {
+function Tremor() {
   const [f, setF] = useState(6);
   const { raw, smooth } = traces(f);
   return (
-    <div className="scope">
-      <label htmlFor="freq">Tremor speed: {f} shakes a second</label>
-      <input id="freq" type="range" min={3} max={12} step={0.5} value={f} onChange={(e) => setF(Number(e.target.value))} />
+    <div className="tremor">
+      <span className="readout">tremor {f} Hz | simulated signal, not a test result</span>
       <svg viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="A shaky simulated hand movement and a much smoother filtered line">
-        <path d={raw} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-        <path d={smooth} fill="none" stroke="currentColor" strokeWidth="5" vectorEffect="non-scaling-stroke" />
+        <path d={raw} fill="none" stroke="#7fb0f0" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <path className="trace" d={smooth} fill="none" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke" />
       </svg>
-      <p className="small">Thin line: shaking hand. Thick line: after filtering. A simulation on a made-up signal, not a test result.</p>
+      <input aria-label="Tremor speed" type="range" min={3} max={12} step={0.5} value={f} onChange={(e) => setF(Number(e.target.value))} />
     </div>
   );
 }
+
+// Bars for the best cube averages: a taller bar is a longer solve.
+const CubeBars = () => (
+  <div className="cube-bars">
+    {CUBE.map(([e, , a]) => (
+      <div key={e}>
+        <b>{a}</b>
+        <i style={{ height: `${(Number(a) / 36) * 100}%` }} />
+        <span>{e === "3x3 one-handed" ? "OH" : e.replace("Pyraminx", "Pyra")}</span>
+      </div>
+    ))}
+  </div>
+);
 
 function Clip({ name, label }: { name: string; label: string }) {
   return (
@@ -73,79 +88,103 @@ const DuckPhoto = () => (
 function Home() {
   return (
     <>
-      <p className="news">
-        <strong>Right now:</strong> teaching a <a href="#duck">duck robot</a> to walk, finishing a snack cabinet lock, and planning a tremor spoon for 2027.
-      </p>
-      <div className="cube">
-        <section className="piece me white">
-          <DuckPhoto />
-          <div>
-            <h1>Vihaan Mehta</h1>
-            <p>I'm an 8th grader who builds robots and software, mostly to find out how things move. I also spar in taekwondo and solve cubes against a clock.</p>
-            <p><a href="#projects">All my projects</a><br /><a href="https://github.com/vihaan-k-mehta">My code on GitHub</a></p>
+      <section className="landing">
+        <p className="happening">
+          <span className="pulse-dot" aria-hidden="true" />
+          <b>RIGHT NOW:</b> teaching a <a href="#duck">duck robot</a> to walk <i>|</i> wiring a snack cabinet lock <i>|</i> planning a tremor spoon
+        </p>
+        <div className="bento">
+          <div className="side rise" style={{ animationDelay: ".1s" }}>
+            <article className="tile lead">
+              <div className="visual"><Tremor /></div>
+              <div className="text">
+                <h2>Tremor-cancelling spoon</h2>
+                <p>My pick for Science Fair 2027: take out the shake without fighting the movement you meant to make.</p>
+              </div>
+            </article>
+            <div className="duo">
+              <a className="tile" href={BUSSCRIPT}>
+                <div className="visual figure"><b>CAN</b><span>bus analyzer</span></div>
+                <div className="text"><h2>Busscript</h2></div>
+              </a>
+              <a className="tile" href="#experience">
+                <div className="visual figure light"><b>12 V</b><span>latch, opened by phone</span></div>
+                <div className="text"><h2>Snack cabinet lock</h2></div>
+              </a>
+            </div>
           </div>
-        </section>
-        <a className="piece tkd red" href="#taekwondo">
-          <b>1st Dan</b>
-          <span>black belt. California State champion in 2024.</span>
-        </a>
-        <section className="piece times orange">
-          <h2>3x3 cube</h2>
-          <p><b>10.13</b> <span>seconds, best single</span></p>
-          <p><b>13.59</b> <span>seconds, best average</span></p>
-        </section>
-        <section className="piece spoon yellow">
-          <h2>Tremor spoon</h2>
-          <p>Removing the shake without fighting the movement you meant to make is the hard part.</p>
-          <Spoon />
-        </section>
-        <a className="piece bus blue" href="https://vihaan-k-mehta.github.io/busscript.github.io/">
-          <h2>Busscript</h2>
-          <span>Reads the CAN bus that car parts talk over. I made it a Windows app you can download.</span>
-        </a>
-        <a className="piece asl blue" href="#projects">
-          <b>2,200</b>
-          <span>words of sign language, turned into speech. 3rd place at Synopsys.</span>
-        </a>
-        <a className="piece math green" href="#experience">
-          <h2>Math</h2>
-          <span>MathCounts school representative and Math Olympiad.</span>
-        </a>
-      </div>
+
+          <section className="me sea rise">
+            <img className="portrait" src={media("duck_photo.jpg")} alt="My two-legged robot with a white 3D-printed head and lattice body" />
+            <p className="eyebrow">Robotics &amp; Software</p>
+            <h1 className="underlined">Vihaan Mehta</h1>
+            <p className="blurb">
+              Hello! I'm an 8th grader interested in robotics, aerospace and software. I build things to find out how they move,
+              and I compete in taekwondo, math and speedcubing. Feel free to take a look.
+            </p>
+            <div className="actions">
+              <a className="btn solid" href="#duck">See the robot</a>
+              <a className="btn" href="#experience">Browse projects</a>
+              <a className="btn" href={GITHUB}>GitHub</a>
+            </div>
+          </section>
+
+          <div className="side rise" style={{ animationDelay: ".2s" }}>
+            <a className="tile lead" href="#duck">
+              <div className="visual">
+                <video autoPlay muted loop playsInline poster={media("duck_walk.jpg")} aria-label="The duck robot walking in simulation">
+                  <source src={media("duck_walk.mp4")} type="video/mp4" />
+                </video>
+                <span className="badge">Walking in simulation</span>
+              </div>
+              <div className="text">
+                <p className="eyebrow">Open Duck Mini | 2026</p>
+                <h2>Teaching a duck to walk</h2>
+              </div>
+            </a>
+            <article className="tile">
+              <div className="visual"><CubeBars /></div>
+              <div className="text">
+                <p className="eyebrow">Best averages, seconds</p>
+                <h2><a href="#experience">Speedcubing</a></h2>
+              </div>
+            </article>
+          </div>
+        </div>
+        <Bars />
+      </section>
+      <Timeline />
     </>
   );
 }
 
-function Feature({ p }: { p: Project }) {
-  return (
-    <li className="row">
-      <div className={`fact ${p.kind}`}>
-        <b>{p.fact[0]}</b>
-        <span>{p.fact[1]}</span>
-      </div>
-      <div>
-        <h3>{p.name}</h3>
-        <p className="meta">{[p.when, ...p.tags].join(" / ")}</p>
-        <p>{p.what}</p>
-        {p.links && <p>{p.links.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</p>}
-      </div>
-    </li>
-  );
-}
+const CURRENT: [id: string, image: string | null, steps: [state: "In progress" | "Next", text: string][]][] = [
+  ["duck", "duck_photo.jpg", [["In progress", "Training and testing walking in simulation"], ["In progress", "Bench-testing a replacement motion sensor"], ["Next", "Fix the simulated joint limits and retest"]]],
+  ["lock", null, [["In progress", "Controller for the reader, display and 12 V latch"], ["Next", "Finish the cabinet"]]],
+];
 
-const Projects = () => (
-  <>
-    <ul className="key">
-      <li className="robot">Robots and hardware</li>
-      <li className="software">Software</li>
-      <li className="research">Research and aerospace</li>
-      <li className="business">Business</li>
-    </ul>
-    <ul className="list">{PROJECTS.map((p) => <Feature key={p.id} p={p} />)}</ul>
-  </>
+const Tags = ({ p }: { p: Project }) => (
+  <p className="tags">
+    {p.tags.map((t, i) => <span key={t} className={i === p.tags.length - 1 ? `k-${p.kind}` : undefined}>{t}</span>)}
+  </p>
 );
 
-const Experience = () => (
+const Links = ({ p }: { p: Project }) =>
+  p.links ? <p className="links">{p.links.map(([l, h]) => <a className="btn solid" key={h} href={h}>{l}</a>)}</p> : null;
+
+const Card = ({ p }: { p: Project }) => (
+  <article className="panel card">
+    <p className="eyebrow">{p.when}</p>
+    <h3>{p.name}</h3>
+    <p className="dim">{p.what}</p>
+    <Tags p={p} />
+    <Links p={p} />
+  </article>
+);
+
+const pick = (ids: string[]) => ids.map((id) => PROJECTS.find((p) => p.id === id)!);
+
+const More = () => (
   <div className="columns">
     <section>
       <h2>Science fair</h2>
@@ -182,8 +221,60 @@ const Experience = () => (
   </div>
 );
 
-const Taekwondo = () => (
+const Experience = () => (
   <>
+    <section className="deep d0">
+      <div className="wrap">
+        <h1 className="underlined">Experience + Projects</h1>
+        <h2>Current</h2>
+        <div className="pair">
+          {CURRENT.map(([id, image, steps]) => {
+            const p = pick([id])[0];
+            return (
+              <article className="panel current" key={id}>
+                {image
+                  ? <img src={media(image)} alt="" />
+                  : <div className="figure"><b>{p.fact[0]}</b><span>{p.fact[1]}</span></div>}
+                <div>
+                  <p className="eyebrow">{p.when === "Now" ? "2026 to present" : `${p.when} to present`}</p>
+                  <h3>{p.name}</h3>
+                  <p className="dim">{p.what}</p>
+                  <ul className="steps">
+                    {steps.map(([s, t]) => <li key={t} className={s === "Next" ? "next" : ""}><small>{s}</small>{t}</li>)}
+                  </ul>
+                  <Tags p={p} />
+                  <Links p={p} />
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+    <section className="deep d1">
+      <div className="wrap">
+        <h2>Software</h2>
+        <div className="grid">{pick(["busscript", "asl", "drone", "eduai", "volt", "leap"]).map((p) => <Card key={p.id} p={p} />)}</div>
+      </div>
+    </section>
+    <section className="deep d2">
+      <div className="wrap">
+        <h2>Research, aerospace and business</h2>
+        <div className="grid">{pick(["spoon", "arm", "bike", "brain", "rocket", "print", "tags"]).map((p) => <Card key={p.id} p={p} />)}</div>
+      </div>
+    </section>
+    <section className="deep d3">
+      <div className="wrap">
+        <h2>Awards and skills</h2>
+        <More />
+      </div>
+    </section>
+  </>
+);
+
+const Taekwondo = () => (
+  <div className="wrap">
+    <h1 className="underlined">Taekwondo</h1>
     <p className="lead">1st Dan black belt. I've trained at Exceed Martial Arts Center since summer 2019 and competed more than 50 times.</p>
     <ol className="years">
       {TKD.map(([y, r]) => (
@@ -193,11 +284,12 @@ const Taekwondo = () => (
         </li>
       ))}
     </ol>
-  </>
+  </div>
 );
 
 const Duck = () => (
-  <div className="duck">
+  <div className="wrap duck">
+    <h1 className="underlined">Teaching a duck to walk</h1>
     <div className="duck-top">
       <DuckPhoto />
       <div>
@@ -227,26 +319,29 @@ export function Site() {
   }, []);
 
   return (
-    <div className="site">
+    <div className={page === "home" ? "site" : "site sea"}>
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
-      <header>
+      <header className="nav">
         <a className="name" href="#home">Vihaan Mehta</a>
         <nav aria-label="Pages">
           {PAGES.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>
           ))}
+          <a className="pill" href={GITHUB}>GitHub ↗</a>
         </nav>
       </header>
-      <main id="main" tabIndex={-1}>
-        {page !== "home" && <h1>{page === "duck" ? "Teaching a duck to walk" : PAGES.find(([id]) => id === page)![1]}</h1>}
+      <main id="main" tabIndex={-1} key={page}>
         {page === "home" && <Home />}
-        {page === "projects" && <Projects />}
         {page === "experience" && <Experience />}
         {page === "taekwondo" && <Taekwondo />}
         {page === "duck" && <Duck />}
       </main>
+      {page !== "home" && <Bars />}
       <footer>
-        <p>Vihaan Mehta, San Jose, California. The code for my projects is on <a href="https://github.com/vihaan-k-mehta">GitHub</a>.</p>
+        <span className="eyebrow">Find me:</span>
+        <a href={GITHUB}>GitHub</a>
+        <a href={BUSSCRIPT}>Busscript</a>
+        <span>Vihaan Mehta, San Jose, California</span>
       </footer>
     </div>
   );
