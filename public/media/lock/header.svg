@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="525" viewBox="0 0 800 420" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#10233f">
+  <rect width="800" height="420" rx="16" fill="#f1f7fd"/>
+  <text x="400" y="55" font-size="28" font-weight="600" text-anchor="middle">Raspberry Pi 3B, 40-pin header</text>
+  <rect x="38" y="95" width="466" height="145" rx="12" fill="#dbe9f8"/>
+  <rect x="512" y="95" width="250" height="145" rx="12" fill="#dbe9f8" stroke="#1f5aa6" stroke-width="3"/>
+  <circle cx="58" cy="150" r="11" fill="#5d88bd"/><circle cx="58" cy="190" r="11" fill="#5d88bd"/><circle cx="94" cy="150" r="11" fill="#5d88bd"/><circle cx="94" cy="190" r="11" fill="#5d88bd"/><circle cx="130" cy="150" r="11" fill="#5d88bd"/><circle cx="130" cy="190" r="11" fill="#5d88bd"/><circle cx="166" cy="150" r="11" fill="#5d88bd"/><circle cx="166" cy="190" r="11" fill="#5d88bd"/><circle cx="202" cy="150" r="11" fill="#5d88bd"/><circle cx="202" cy="190" r="11" fill="#5d88bd"/><circle cx="238" cy="150" r="11" fill="#5d88bd"/><circle cx="238" cy="190" r="11" fill="#5d88bd"/><circle cx="274" cy="150" r="11" fill="#5d88bd"/><circle cx="274" cy="190" r="11" fill="#5d88bd"/><circle cx="310" cy="150" r="11" fill="#5d88bd"/><circle cx="310" cy="190" r="11" fill="#5d88bd"/><circle cx="346" cy="150" r="11" fill="#5d88bd"/><circle cx="346" cy="190" r="11" fill="#5d88bd"/><circle cx="382" cy="150" r="11" fill="#5d88bd"/><circle cx="382" cy="190" r="11" fill="#5d88bd"/><circle cx="418" cy="150" r="11" fill="#5d88bd"/><circle cx="418" cy="190" r="11" fill="#5d88bd"/><circle cx="454" cy="150" r="11" fill="#5d88bd"/><circle cx="454" cy="190" r="11" fill="#5d88bd"/><circle cx="490" cy="150" r="11" fill="#5d88bd"/><circle cx="490" cy="190" r="11" fill="#5d88bd"/><circle cx="526" cy="150" r="11" fill="#1f5aa6"/><circle cx="526" cy="190" r="11" fill="#1f5aa6"/><circle cx="562" cy="150" r="11" fill="#1f5aa6"/><circle cx="562" cy="190" r="11" fill="#1f5aa6"/><circle cx="598" cy="150" r="11" fill="#1f5aa6"/><circle cx="598" cy="190" r="11" fill="#1f5aa6"/><circle cx="634" cy="150" r="11" fill="#1f5aa6"/><circle cx="634" cy="190" r="11" fill="#1f5aa6"/><circle cx="670" cy="150" r="11" fill="#1f5aa6"/><circle cx="670" cy="190" r="11" fill="#1f5aa6"/><circle cx="706" cy="150" r="11" fill="#1f5aa6"/><circle cx="706" cy="190" r="11" fill="#1f5aa6"/><circle cx="742" cy="150" r="11" fill="#1f5aa6"/><circle cx="742" cy="190" r="11" fill="#1f5aa6"/>
+  <g font-size="18" text-anchor="middle" fill="#3d5275"><text x="58" y="125">2</text><text x="58" y="229">1</text><text x="490" y="125">26</text><text x="490" y="229">25</text><text x="526" y="125">28</text><text x="526" y="229">27</text><text x="742" y="125">40</text><text x="742" y="229">39</text></g>
+  <g font-size="24" text-anchor="middle">
+    <text x="271" y="285" font-weight="600">Pins 1 to 26</text>
+    <text x="271" y="318">under the screen</text>
+    <text x="271" y="350">screen on SPI bus 0</text>
+    <text x="637" y="285" font-weight="600">Pins 27 to 40</text>
+    <text x="637" y="318">left free</text>
+    <text x="637" y="350">reader on SPI bus 1</text>
+  </g>
+  <text x="637" y="390" font-size="20" text-anchor="middle" fill="#3d5275">no 3.3 V pin here</text>
+</svg>

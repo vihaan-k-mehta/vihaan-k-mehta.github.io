@@ -1,0 +1,72 @@
+import type { ProjectPageData } from "./types";
+
+const page: ProjectPageData = {
+  id: "asl",
+  title: "Real-time ASL translator",
+  dates: "September 2025 – December 2025",
+  affiliation: "Science fair project: 3rd place at Synopsys and the IEEE Electrotechnology Award",
+  links: [
+    { intro: "The published code, set up for ten words, is", label: "on GitHub", href: "https://github.com/vihaan-k-mehta/asl-translator" },
+  ],
+  intro: [
+    "American Sign Language is a complete language with its own grammar, signed with the hands and the face. Someone who signs can still get stuck when the other person does not, for example in a shop or at a doctor's office, where an interpreter is not always available.",
+    "I called my project Gestura. The goal in my research plan was a system that reads signs through a camera and answers with text or speech, and that also turns typed or spoken words into animated signs. This page describes the part that is in my published code, which reads one hand and is set up for ten words.",
+  ],
+  note: "The published code does not include a trained model or training videos, so this page gives no accuracy figures.",
+  banner: [],
+  sections: [
+    {
+      title: "What I set out to build",
+      body: ["These are design targets from my research plan, dated November 2025. They are targets, not results."],
+      table: {
+        head: ["Design target", "Value"],
+        rows: [
+          ["Signs or phrases recognized", "At least 20, at 90% average accuracy or better"],
+          ["Delay from sign to text or speech", "2 seconds or less"],
+          ["Delay before an animated sign appears", "1 second or less"],
+          ["Total cost", "$100 or less"],
+          ["Internet after training", "Not needed"],
+        ],
+      },
+    },
+    {
+      title: "Turning a hand into numbers",
+      body: [
+        "MediaPipe, a hand tracking library from Google, finds 21 points on a hand: the wrist, the finger joints and the fingertips. Each point has an x, y and z value, so one video frame becomes 63 numbers.",
+        "The network never sees the picture, only those numbers. The code follows a single hand. If it finds none, it fills that frame with zeros.",
+      ],
+      media: { src: "hand-points.svg", alt: "Diagram of a hand with the 21 MediaPipe points numbered 0 at the wrist to 20 at the tip of the little finger" },
+    },
+    {
+      title: "Reading a sign over time",
+      body: [
+        "Many signs are movements, so the program does not judge one frame by itself. It keeps the last 30 frames and passes them together to a neural network with LSTM layers, which are made for sequences.",
+        "The network scores ten words: hello, thanks, yes, no, please, help, stop, good, bad and sorry. The word written on the video only changes when a new score is above 0.7.",
+        "The data preparation script is written for MS-ASL, a public Microsoft dataset with 1,000 signs in more than 25,000 videos.",
+      ],
+      media: { src: "pipeline.svg", alt: "Diagram of the steps: webcam frame, 21 hand points from MediaPipe, the last 30 frames, a neural network, and one of 10 words" },
+      links: [{ label: "The MS-ASL paper", href: "https://arxiv.org/abs/1812.01053" }],
+      details: [
+        "The network has three LSTM layers with 64, 128 and 64 units, then dense layers of 64 and 32 units and a softmax output with one value for each word.",
+        "The training script is set to use the Adam optimizer and categorical cross-entropy for 50 epochs in batches of 32, and to hold back 20% of the clips for testing.",
+      ],
+    },
+    {
+      title: "What it does not do",
+      body: [
+        "It reads one hand and one sign at a time. It does not use the face or ASL grammar, so it cannot follow a conversation.",
+        "The published code shows its answer as text. Speech and animated signing are not in it.",
+      ],
+    },
+    {
+      title: "Next steps",
+      body: [
+        "One fix is already half written. A function measures every point from the wrist, so that where the hand sits in the frame matters less, but the rest of the code does not call it yet.",
+        "My project notebook lists bigger steps after that: full sentences, better tracking of movement, facial expressions and a version for phones.",
+      ],
+    },
+  ],
+  tools: ["Python", "MediaPipe", "OpenCV", "TensorFlow", "NumPy", "scikit-learn"],
+};
+
+export default page;

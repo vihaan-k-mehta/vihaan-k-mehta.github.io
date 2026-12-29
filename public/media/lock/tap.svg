@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 800 640" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#10233f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1f5aa6"/>
+    </marker>
+  </defs>
+  <rect width="800" height="640" rx="16" fill="#f1f7fd"/>
+  <rect x="40" y="30" width="220" height="56" rx="10" fill="#dbe9f8"/>
+  <rect x="540" y="30" width="220" height="56" rx="10" fill="#dbe9f8"/>
+  <g font-size="26" font-weight="600" text-anchor="middle">
+    <text x="150" y="67">Pi and reader</text>
+    <text x="650" y="67">Phone app</text>
+  </g>
+  <path d="M150 86V490M650 86V462" stroke="#8fb2dc" stroke-width="3" stroke-dasharray="6 8" fill="none"/>
+  <g stroke="#1f5aa6" stroke-width="3" marker-end="url(#a)">
+    <path d="M152 150H646"/>
+    <path d="M648 204H154"/>
+    <path d="M152 258H646"/>
+    <path d="M648 312H154"/>
+    <path d="M152 366H646"/>
+    <path d="M648 420H154"/>
+  </g>
+  <g font-size="24" text-anchor="middle">
+    <text x="400" y="140">Wake up for a longer exchange</text>
+    <text x="400" y="194">Ready, here is what I support</text>
+    <text x="400" y="248">Is the cabinet app there?</text>
+    <text x="400" y="302">Yes</text>
+    <text x="400" y="356">What is the code right now?</text>
+    <text x="400" y="410">Six digits</text>
+  </g>
+  <rect x="40" y="482" width="720" height="130" rx="12" fill="#dbe9f8" stroke="#1f5aa6" stroke-width="2"/>
+  <g font-size="24" text-anchor="middle">
+    <text x="400" y="525">The Pi works out its own code from the</text>
+    <text x="400" y="556">shared secret and the time, then compares.</text>
+    <text x="400" y="594" font-weight="600">Same number: granted. Different: denied.</text>
+  </g>
+</svg>
