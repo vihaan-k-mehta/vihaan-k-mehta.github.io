@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { pageHref } from "./projects";
 
 type Band = "sport" | "software" | "robot" | "other";
 type Item = { id: string; band: Band; name: string; when: string; from: number; to: number; note: string };
@@ -84,6 +85,9 @@ export function Timeline() {
             <p className="eyebrow">{open.when}</p>
             <h3>{open.name}</h3>
             <p className="dim">{open.note}</p>
+            {pageHref(open.id === "bus" ? "busscript" : open.id) && (
+              <p className="links"><a className="btn solid" href={pageHref(open.id === "bus" ? "busscript" : open.id)}>Read more</a></p>
+            )}
           </div>
         )}
       </div>

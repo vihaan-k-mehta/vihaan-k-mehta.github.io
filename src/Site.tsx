@@ -3,6 +3,8 @@ import "./site.css";
 import { Bars } from "./Bars";
 import { CUBE, PROJECTS, TKD, MATH, type Project } from "./data";
 import { Timeline } from "./Timeline";
+import { ProjectPage } from "./ProjectPage";
+import { PROJECT_PAGES, pageHref } from "./projects";
 
 const PAGES = [
   ["home", "Home"],
@@ -11,12 +13,17 @@ const PAGES = [
   ["taekwondo", "Taekwondo"],
 ] as const;
 type Page = (typeof PAGES)[number][0];
+type Route = { page: Page | "project"; id?: string };
 
 // Addresses from earlier versions of the site still work.
 const OLD: Record<string, Page> = { awards: "experience", about: "experience", projects: "experience" };
-const fromHash = (): Page => {
+const fromHash = (): Route => {
   const h = window.location.hash.replace("#", "");
-  return PAGES.find(([id]) => id === h)?.[0] ?? OLD[h] ?? "home";
+  if (h.startsWith("project/")) {
+    const id = h.slice("project/".length);
+    return Object.prototype.hasOwnProperty.call(PROJECT_PAGES, id) ? { page: "project", id } : { page: "experience" };
+  }
+  return { page: PAGES.find(([id]) => id === h)?.[0] ?? OLD[h] ?? "home" };
 };
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
@@ -98,16 +105,16 @@ function Home() {
             <article className="tile lead">
               <div className="visual"><Tremor /></div>
               <div className="text">
-                <h2>Tremor-cancelling spoon</h2>
+                <h2>{pageHref("spoon") ? <a href={pageHref("spoon")}>Tremor-cancelling spoon</a> : "Tremor-cancelling spoon"}</h2>
                 <p>My pick for Science Fair 2027: take out the shake without fighting the movement you meant to make.</p>
               </div>
             </article>
             <div className="duo">
-              <a className="tile" href={BUSSCRIPT}>
+              <a className="tile" href={pageHref("busscript") ?? BUSSCRIPT}>
                 <div className="visual figure"><b>CAN</b><span>bus analyzer</span></div>
                 <div className="text"><h2>Busscript</h2></div>
               </a>
-              <a className="tile" href="#experience">
+              <a className="tile" href={pageHref("lock") ?? "#experience"}>
                 <div className="visual figure light"><b>12 V</b><span>latch, opened by phone</span></div>
                 <div className="text"><h2>Snack cabinet lock</h2></div>
               </a>
@@ -146,7 +153,7 @@ function Home() {
               <div className="visual"><CubeBars /></div>
               <div className="text">
                 <p className="eyebrow">Best averages, seconds</p>
-                <h2><a href="#experience">Speedcubing</a></h2>
+                <h2><a href={pageHref("cubing") ?? "#experience"}>Speedcubing</a></h2>
               </div>
             </article>
           </div>
@@ -172,10 +179,16 @@ const Tags = ({ p }: { p: Project }) => (
 const Links = ({ p }: { p: Project }) =>
   p.links ? <p className="links">{p.links.map(([l, h]) => <a className="btn solid" key={h} href={h}>{l}</a>)}</p> : null;
 
+// The title links to the project page, when there is one, and the link stretches over the whole card.
+const Title = ({ p }: { p: Project }) => {
+  const href = pageHref(p.id);
+  return <h3>{href ? <a className="more" href={href}>{p.name} <span aria-hidden="true">→</span></a> : p.name}</h3>;
+};
+
 const Card = ({ p }: { p: Project }) => (
   <article className="panel card">
     <p className="eyebrow">{p.when}</p>
-    <h3>{p.name}</h3>
+    <Title p={p} />
     <p className="dim">{p.what}</p>
     <Tags p={p} />
     <Links p={p} />
@@ -198,6 +211,7 @@ const More = () => (
     <section>
       <h2>Speedcubing</h2>
       <p>Five official World Cube Association competitions.</p>
+      {pageHref("cubing") && <p><a className="btn solid" href={pageHref("cubing")}>Speedcubing page</a></p>}
       <table>
         <thead><tr><th scope="col">Event</th><th scope="col">Single (s)</th><th scope="col">Average (s)</th></tr></thead>
         <tbody>{CUBE.map(([e, s, a]) => <tr key={e}><th scope="row">{e}</th><td>{s}</td><td>{a}</td></tr>)}</tbody>
@@ -237,7 +251,7 @@ const Experience = () => (
                   : <div className="figure"><b>{p.fact[0]}</b><span>{p.fact[1]}</span></div>}
                 <div>
                   <p className="eyebrow">{p.when === "Now" ? "2026 to present" : `${p.when} to present`}</p>
-                  <h3>{p.name}</h3>
+                  <Title p={p} />
                   <p className="dim">{p.what}</p>
                   <ul className="steps">
                     {steps.map(([s, t]) => <li key={t} className={s === "Next" ? "next" : ""}><small>{s}</small>{t}</li>)}
@@ -311,9 +325,9 @@ const Duck = () => (
 );
 
 export function Site() {
-  const [page, setPage] = useState<Page>(fromHash);
+  const [{ page, id }, setRoute] = useState<Route>(fromHash);
   useEffect(() => {
-    const on = () => { setPage(fromHash()); window.scrollTo(0, 0); };
+    const on = () => { setRoute(fromHash()); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
@@ -324,17 +338,18 @@ export function Site() {
       <header className="nav">
         <a className="name" href="#home">Vihaan Mehta</a>
         <nav aria-label="Pages">
-          {PAGES.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={page === id ? "page" : undefined}>{label}</a>
+          {PAGES.map(([key, label]) => (
+            <a key={key} href={`#${key}`} aria-current={page === key || (page === "project" && key === "experience") ? "page" : undefined}>{label}</a>
           ))}
           <a className="pill" href={GITHUB}>GitHub ↗</a>
         </nav>
       </header>
-      <main id="main" tabIndex={-1} key={page}>
+      <main id="main" tabIndex={-1} key={`${page}/${id ?? ""}`}>
         {page === "home" && <Home />}
         {page === "experience" && <Experience />}
         {page === "taekwondo" && <Taekwondo />}
-        {page === "duck" && <Duck />}
+        {page === "duck" && (PROJECT_PAGES.duck ? <ProjectPage data={PROJECT_PAGES.duck} /> : <Duck />)}
+        {page === "project" && <ProjectPage data={PROJECT_PAGES[id!]} />}
       </main>
       {page !== "home" && <Bars />}
       <footer>
