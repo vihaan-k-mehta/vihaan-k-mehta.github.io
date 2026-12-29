@@ -18,7 +18,7 @@ const ITEMS: Item[] = [
   { id: "eduai", band: "software", name: "EduAI", when: "7th grade", from: 2025.93, to: 2026.4,
     note: "A web app for teachers, built by a team of four at a school AI hackathon." },
   { id: "asl", band: "software", name: "ASL translator", when: "2026", from: 2026.17, to: 2026.4,
-    note: "Sign language to speech across about 2,200 words. 3rd place at Synopsys and an IEEE Electrotechnology Award." },
+    note: "Sign language to speech across more than 2,700 words. 3rd place at Synopsys and an IEEE Electrotechnology Award." },
   { id: "volt", band: "software", name: "VoltForge", when: "2026", from: 2026.42, to: 2026.65,
     note: "A browser app for putting an emoto together in 3D." },
   { id: "bus", band: "software", name: "Busscript", when: "October 2026", from: 2026.75, to: 2026.86,
