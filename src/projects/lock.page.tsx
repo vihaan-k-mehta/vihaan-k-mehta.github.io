@@ -3,12 +3,12 @@ import type { ProjectPageData } from "./types";
 const page: ProjectPageData = {
   id: "lock",
   title: "Snack cabinet lock",
-  dates: "September 2026 – in progress",
+  dates: "September 2026 – on hold",
   affiliation: "Home project",
   intro: [
     "My mom asked me for a lock on a snack cabinet at home. I wanted my phone to be the key: hold a Galaxy S22 to a small reader, let a Raspberry Pi 3B check a code that keeps changing, and release an electric latch if the code is right.",
-    "It is not finished. By 19 September 2026 the phone check had worked from end to end on real hardware, and a small screen was working. The latch was not wired to anything, and the newly soldered reader was not answering.",
-    "I wired the reader and the screen to the Pi and tested each step on the real parts. An AI coding assistant (Claude Code) wrote the Android app and the Python code, and worked through the faults with me.",
+    "It is not finished, and for now it is on hold. By 19 September 2026 the phone check had worked from end to end on real hardware, and a small screen was working. The latch was not wired to anything, and the newly soldered reader was not answering.",
+    "I wired the reader and the screen to the Pi and tested each step on the real parts.",
   ],
   note: "The lock is for a real cabinet at home, so this page leaves out the code and the keys and IDs it uses.",
   banner: [],

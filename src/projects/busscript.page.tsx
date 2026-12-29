@@ -53,7 +53,7 @@ const page: ProjectPageData = {
       title: "What an AI assistant can do with it",
       body: [
         "MCP (Model Context Protocol) is a standard way to give an AI assistant tools. Busscript's MCP server has 17 of them. It stays off until you switch it on. Sending frames has a second switch, also off at the start, and is capped at 20 frames a second.",
-        "Every call goes into a log, including the ones that are refused. The log in the picture is from a test program calling the tools, not from a chat with an assistant. For Claude Code, a button copies a prompt that tells it how to connect.",
+        "Every call goes into a log, including the ones that are refused. The log in the picture is from a test program calling the tools, not from a chat with an assistant. A button copies a prompt that tells an assistant how to connect.",
       ],
       media: { src: "mcp-log.png", alt: "The log of MCP calls: four that worked, one refused because MCP was off and one refused because sending was off" },
       table: {

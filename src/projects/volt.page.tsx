@@ -11,7 +11,7 @@ const page: ProjectPageData = {
   intro: [
     "VoltForge is a browser app for putting together an emoto on screen before buying any parts. An emoto is a small electric bike somewhere between an e-bike and a dirt bike. You choose parts from a list, they appear in a 3D view, the price adds up, and a warning shows when two of them do not match.",
     "I ride on gravel, dirt paths and trails, and in March 2026 I was planning an emoto of my own. I wrote out a parts list with prices, then started a second version around a second-hand frame. What I wanted to understand was how the motor and battery you choose trade off against cost and weight, and VoltForge grew out of that.",
-    "I built it with Claude, an AI coding assistant, which is listed as co-author on 17 of the 20 commits. The first commit is from 17 May 2026 and the last is from 7 June 2026.",
+    "The first commit is from 17 May 2026 and the last is from 7 June 2026.",
   ],
   note: "Where a picture shows the 3D view, it has only the simple stand-in shapes the app draws when there is no model to show.",
   banner: [

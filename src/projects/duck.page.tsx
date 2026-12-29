@@ -11,10 +11,11 @@ const page: ProjectPageData = {
   ],
   intro: [
     "This is a small two-legged robot with a 3D-printed body. Fourteen servos move it and a Raspberry Pi Zero 2 W runs it. I'm teaching it to walk. Its steps are not programmed by hand. A policy, which is a small neural network, learns them by trial and error in simulation and then runs on the robot.",
-    "The design is Open Duck Mini v2 by apirrone, which we changed. The training software comes from Pollen Robotics' microduck project. I work on this with my dad, and AI coding assistants wrote much of the code and ran many of the experiments.",
+    "The design is Open Duck Mini v2 by apirrone, which we changed. The training software comes from Pollen Robotics' microduck project.",
     "By late December 2026 the real robot could get up off the floor on its own and walk for ten seconds without falling. It still runs on a power cable, with a weight sitting where the battery will go.",
   ],
   note: "The first banner picture and the clip under On the real robot show the real robot. The other clips and pictures come from simulation, CAD or bench logs.",
+  feature: { src: "stride.mp4", video: true, poster: "stride.jpg", alt: "Simulation of the robot skating by pushing off with one leg, then stopping", caption: "In simulation: pushing off with one leg, switching to both skates, then stopping." },
   banner: [
     { src: "photo.jpg", alt: "Photo of the real robot with a white 3D-printed head, a lattice body and black feet" },
     { src: "walk.jpg", alt: "Simulation of the robot walking on a checkered floor" },

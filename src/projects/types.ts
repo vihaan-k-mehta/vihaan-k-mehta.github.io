@@ -16,6 +16,7 @@ export type ProjectPageData = {
   intro: string[]; // 2 or 3 paragraphs
   note?: string;
   banner: Media[]; // 3 to 6, or empty for a plain header
+  feature?: Media & { caption: string }; // one looping clip shown beside the title, above the banner
   sections: Section[]; // sides alternate automatically
   gallery?: Media[];
   tools: string[];

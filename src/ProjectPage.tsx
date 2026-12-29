@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { Heading } from "./air";
 import type { Media, ProjectPageData, Section } from "./projects/types";
 
 function Figure({ id, item, decorative }: { id: string; item: Media; decorative?: boolean }) {
@@ -54,34 +55,63 @@ function Block({ id, s, i }: { id: string; s: Section; i: number }) {
 }
 
 export function ProjectPage({ data }: { data: ProjectPageData }) {
-  const { id, banner } = data;
+  const { id, banner, feature } = data;
+  const url = (f: string) => `${import.meta.env.BASE_URL}media/${id}/${f}`;
+  const back = <a className="pj-top-back plain" href="#projects">← Projects</a>;
+  const head = (
+    <>
+      <Heading text={data.title} />
+      <p className="pj-meta">{data.dates}</p>
+      <p className="pj-meta">{data.affiliation}</p>
+    </>
+  );
+  const words = (
+    <>
+      {data.links && (
+        <div className="pj-links">
+          {data.links.map((l) => <p key={l.href}>{l.intro} <a href={l.href}>{l.label}</a></p>)}
+        </div>
+      )}
+      <div className="pj-intro">{data.intro.map((t) => <p key={t}>{t}</p>)}</div>
+      {data.note && <p className="pj-note">{data.note}</p>}
+    </>
+  );
+  const strip = banner.length > 0 && (
+    <div className="pj-banner">
+      <div className="track">
+        {[0, 1].map((run) => (
+          <div className="run" key={run} aria-hidden={run === 1 || undefined}>
+            {banner.map((m) => <Figure key={m.src} id={id} item={m} decorative={run === 1} />)}
+          </div>
+        ))}
+      </div>
+      {!feature && <a className="pj-top-back" href="#projects">← Projects</a>}
+    </div>
+  );
   return (
     <article className="pj">
-      {banner.length > 0 ? (
-        <div className="pj-banner">
-          <div className="track">
-            {[0, 1].map((run) => (
-              <div className="run" key={run} aria-hidden={run === 1 || undefined}>
-                {banner.map((m) => <Figure key={m.src} id={id} item={m} decorative={run === 1} />)}
-              </div>
-            ))}
+      {feature ? (
+        <>
+          <div className="pj-body">{back}</div>
+          <div className="pj-body pj-hero">
+            <div className="pj-head">{head}</div>
+            <figure className="pj-feature">
+              <video autoPlay muted loop playsInline controls poster={feature.poster ? url(feature.poster) : undefined} aria-label={feature.alt}>
+                <source src={url(feature.src)} type="video/mp4" />
+              </video>
+              <figcaption>{feature.caption}</figcaption>
+            </figure>
+            <div className="pj-words">{words}</div>
           </div>
-          <a className="pj-top-back" href="#experience">← Experience + Projects</a>
-        </div>
+          {strip}
+        </>
       ) : (
-        <div className="pj-body"><a className="pj-top-back plain" href="#experience">← Experience + Projects</a></div>
+        <>
+          {strip || <div className="pj-body">{back}</div>}
+          <div className="pj-body">{head}{words}</div>
+        </>
       )}
       <div className="pj-body">
-        <h1>{data.title}</h1>
-        <p className="pj-meta">{data.dates}</p>
-        <p className="pj-meta">{data.affiliation}</p>
-        {data.links && (
-          <div className="pj-links">
-            {data.links.map((l) => <p key={l.href}>{l.intro} <a href={l.href}>{l.label}</a></p>)}
-          </div>
-        )}
-        <div className="pj-intro">{data.intro.map((t) => <p key={t}>{t}</p>)}</div>
-        {data.note && <p className="pj-note">{data.note}</p>}
 
         {data.sections.map((s, i) => <Block key={s.title} id={id} s={s} i={i} />)}
 
@@ -104,7 +134,7 @@ export function ProjectPage({ data }: { data: ProjectPageData }) {
             ))}
           </div>
         )}
-        <a className="pj-back" href="#experience">← Back to projects</a>
+        <a className="pj-back" href="#projects">← Back to projects</a>
       </div>
     </article>
   );
