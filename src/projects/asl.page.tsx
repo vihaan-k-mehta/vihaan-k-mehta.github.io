@@ -10,9 +10,8 @@ const page: ProjectPageData = {
   ],
   intro: [
     "American Sign Language is a complete language with its own grammar, signed with the hands and the face. Someone who signs can still get stuck when the other person does not, for example in a shop or at a doctor's office, where an interpreter is not always available.",
-    "I called my project Gestura. The goal in my research plan was a system that reads signs through a camera and answers with text or speech, and that also turns typed or spoken words into animated signs. This page describes the part that is in my published code, which reads one hand and is set up for ten words.",
+    "I called my project Gestura. The goal in my research plan was a system that reads signs through a camera and answers with text or speech, and that also turns typed or spoken words into animated signs. My abstract below describes the whole project. The sections after it walk through my published code, which reads one hand and is set up for ten words.",
   ],
-  note: "The published code does not include a trained model or training videos, so this page gives no accuracy figures.",
   banner: [],
   sections: [
     {
@@ -28,6 +27,14 @@ const page: ProjectPageData = {
           ["Internet after training", "Not needed"],
         ],
       },
+    },
+    {
+      title: "My project abstract",
+      body: [
+        "There are many people who use American Sign Language (ASL) as a means of communication but still face a lot of barriers when communicating with people who do not understand ASL. The aim of this project was to create a real-time ASL-to-text translation system using machine learning and computer vision to improve accessibility for these people.",
+        "A web application was developed using MediaPipe to detect hand landmarks and a neural network using the MS-ASL (Microsoft American Sign Language) dataset, which has more than 25,000 videos of signs labeled for classification. Initially, a model was trained to identify numbers from one to ten using machine learning, achieving a 100% accuracy rate. The vocabulary was later expanded to 100 words commonly used by many people. Initially, it achieved 80% accuracy on the first test but failed due to similar handshapes for some signs. After retraining, it achieved a 96% accuracy rate.",
+        "Finally, a large-scale model was developed with a vocabulary of more than 2,700 words. Initially, it achieved 76% accuracy but later reached a 95% accuracy rate after extensive retraining on a more powerful GPU for a longer period. The only challenge was identifying similar signs; hence, more signs are needed to improve accuracy. The use of machine learning is a great way to improve accessibility for people who use ASL as a means of communication.",
+      ],
     },
     {
       title: "Turning a hand into numbers",
@@ -52,10 +59,10 @@ const page: ProjectPageData = {
       ],
     },
     {
-      title: "What it does not do",
+      title: "Limits of the published code",
       body: [
-        "It reads one hand and one sign at a time. It does not use the face or ASL grammar, so it cannot follow a conversation.",
-        "The published code shows its answer as text. Speech and animated signing are not in it.",
+        "The published code reads one hand and one sign at a time. It does not use the face or ASL grammar, so it cannot follow a conversation.",
+        "It shows its answer as text.",
       ],
     },
     {

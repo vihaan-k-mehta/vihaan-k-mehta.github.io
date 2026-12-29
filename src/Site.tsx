@@ -202,7 +202,7 @@ const More = () => (
     <section>
       <h2>Science fair</h2>
       <p>Real-time ASL translator: 3rd place, Synopsys Science Fair, and IEEE Electrotechnology Award.</p>
-      <p>Emergency drone communication: 3rd place, Synopsys Science Fair.</p>
+      <p>DisasterConnect emergency messaging: 3rd place, Synopsys Science Fair.</p>
     </section>
     <section>
       <h2>Math</h2>
@@ -274,7 +274,7 @@ const Experience = () => (
     <section className="deep d2">
       <div className="wrap">
         <h2>Research, aerospace and business</h2>
-        <div className="grid">{pick(["spoon", "arm", "bike", "brain", "rocket", "print", "tags"]).map((p) => <Card key={p.id} p={p} />)}</div>
+        <div className="grid">{pick(["spoon", "brain", "rocket", "print", "tags"]).map((p) => <Card key={p.id} p={p} />)}</div>
       </div>
     </section>
     <section className="deep d3">
