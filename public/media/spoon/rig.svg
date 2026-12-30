@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="system-ui, 'Segoe UI', sans-serif">
+  <rect width="1000" height="640" fill="#f1f7fd"/>
+  <text x="40" y="64" font-size="34" font-weight="600" fill="#10233f">Planned test setup (sketch)</text>
+
+  <path d="M40 560H960" stroke="#10233f" stroke-width="4" fill="none"/>
+
+  <!-- post and pivot -->
+  <path d="M175 560L210 330L245 560Z" fill="#dbe9f8" stroke="#10233f" stroke-width="3"/>
+
+  <!-- motor and off-center cam -->
+  <rect x="380" y="470" width="130" height="90" rx="8" fill="#dbe9f8" stroke="#10233f" stroke-width="3"/>
+  <circle cx="445" cy="420" r="62" fill="#8fb2dc" stroke="#10233f" stroke-width="3"/>
+  <circle cx="445" cy="446" r="9" fill="#10233f"/>
+  <path d="M445 446V500" stroke="#10233f" stroke-width="7"/>
+
+  <!-- printed hand on the pivot, holding the handle -->
+  <rect x="170" y="310" width="380" height="48" rx="20" fill="#8fb2dc" stroke="#10233f" stroke-width="3"/>
+  <circle cx="210" cy="334" r="11" fill="#10233f"/>
+  <rect x="330" y="250" width="270" height="60" rx="12" fill="#f1f7fd" stroke="#10233f" stroke-width="3"/>
+
+  <!-- gimbal servos and spoon -->
+  <rect x="600" y="256" width="52" height="48" rx="5" fill="#1f5aa6"/>
+  <rect x="658" y="256" width="52" height="48" rx="5" fill="#1f5aa6"/>
+  <path d="M710 280H790" stroke="#10233f" stroke-width="12"/>
+  <path d="M790 262H900C900 342 790 342 790 262Z" fill="#dbe9f8" stroke="#10233f" stroke-width="3"/>
+  <rect x="826" y="262" width="40" height="18" fill="#1f5aa6"/>
+
+  <!-- shake arrows -->
+  <g stroke="#1f5aa6" stroke-width="5" fill="none">
+    <path d="M945 236V336M933 250l12-16 12 16M933 322l12 16 12-16"/>
+  </g>
+
+  <g fill="#10233f" font-size="30">
+    <text x="360" y="220">spoon handle</text>
+    <text x="610" y="220">two servos</text>
+    <text x="650" y="385">second motion sensor</text>
+    <text x="650" y="422">on the bowl</text>
+    <text x="40" y="250">3D-printed hand</text>
+    <text x="535" y="492">motor with an off-center cam</text>
+    <text x="535" y="530">shakes the hand</text>
+  </g>
+  <path d="M846 355V284M150 262L230 318" stroke="#10233f" stroke-width="2" fill="none"/>
+  <text x="40" y="610" font-size="30" fill="#3d5275">Shaking at 4, 6, 8 and 10 times a second. No person holds the spoon.</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800" font-family="system-ui, 'Segoe UI', sans-serif">
+  <rect width="1000" height="800" fill="#f1f7fd"/>
+  <g fill="#dbe9f8" stroke="#1f5aa6" stroke-width="2">
+    <rect x="140" y="30" width="720" height="104" rx="14"/>
+    <rect x="140" y="188" width="720" height="104" rx="14"/>
+    <rect x="140" y="346" width="720" height="104" rx="14"/>
+    <rect x="140" y="504" width="720" height="104" rx="14"/>
+    <rect x="140" y="662" width="720" height="104" rx="14"/>
+  </g>
+  <g stroke="#1f5aa6" stroke-width="3" fill="none">
+    <path d="M500 134V184M500 292V342M500 450V500M500 608V658"/>
+    <path d="M488 172l12 14 12-14M488 330l12 14 12-14M488 488l12 14 12-14M488 646l12 14 12-14"/>
+  </g>
+  <g fill="#10233f" font-size="38" font-weight="600" text-anchor="middle">
+    <text x="500" y="75">Read how the handle is tilted</text>
+    <text x="500" y="233">Remove slow movement</text>
+    <text x="500" y="391">Fit a wave to what is left</text>
+    <text x="500" y="549">Aim a little ahead of the wave</text>
+    <text x="500" y="707">Tilt two servos the other way</text>
+  </g>
+  <g fill="#3d5275" font-size="30" text-anchor="middle">
+    <text x="500" y="112">MPU-6050 sensor, 200 loops a second</text>
+    <text x="500" y="270">high-pass filter at 2 Hz</text>
+    <text x="500" y="428">between 3 and 10 times a second</text>
+    <text x="500" y="586">42 ms, a guess for how long a servo takes</text>
+    <text x="500" y="744">one for roll, one for pitch</text>
+  </g>
+</svg>

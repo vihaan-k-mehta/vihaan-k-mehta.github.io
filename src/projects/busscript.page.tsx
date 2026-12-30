@@ -30,7 +30,7 @@ const page: ProjectPageData = {
     {
       title: "The analyzer",
       body: [
-        "The Trace lists frames as they arrive, with names from the DBC file, and clicking a row shows the decoded values. Beside it are a graph and a table of signals with their lowest and highest values. There are also panes for bus statistics and a log.",
+        "The Trace lists frames as they arrive, with names from the DBC file, and clicking a row shows the decoded values. Beside it are a graph, where up to four signals each get their own axis, and a table of signals with their lowest and highest values. There are also panes for bus statistics and a log.",
         "On the first run it starts on a demo bus that makes up engine and speed messages, and a banner says the data is synthetic. Channels for a real adapter start as listen-only, so nothing is sent by accident.",
         "Frames can be filtered by ID, sent once or on a timer, logged to a file and replayed.",
       ],
@@ -44,7 +44,7 @@ const page: ProjectPageData = {
     {
       title: "Scripts",
       body: [
-        "A script is a short list of steps, one per line: send a value, wait, repeat, or wait until a signal passes a limit. There are ready-made examples, and what happened is listed next to the time it happened.",
+        "A script is a short list of steps, one per line: send a value, wait, repeat, or wait until a signal passes a limit. A script can also react each time a chosen message arrives, or pass frames from one channel to another. There are ready-made examples, and what happened is listed next to the time it happened.",
         "The language is small on purpose. A script cannot run other code on the computer, it follows the same listen-only rule as the rest of the program, and it stops by itself after 30 minutes. A mistake is reported with its line number.",
       ],
       media: { src: "scripts.png", alt: "A script that repeats two send commands five times, above a list of the ten messages it sent and the time of each" },
@@ -90,10 +90,11 @@ const page: ProjectPageData = {
     {
       title: "Testing and what is missing",
       body: [
-        "The project has 170 tests for the Python code and 97 that click through the interface in a browser. In December 2026 all 170 passed. In the full browser run 96 of 97 passed, and the other one passed when run by itself.",
-        "It has not been tried on real CAN hardware, only on the built-in virtual bus. MF4 was tested with files Busscript wrote itself, not with files from data loggers.",
-        "It runs only on Windows. The .exe is not code-signed, so Windows may say the publisher is unknown.",
-        "A check against an old CANalyzer user guide lists what is still not there, including scripts that react to each incoming message and a gateway between two buses. LIN and FlexRay are not supported, the graph has one shared vertical axis, and send timing on Windows has not been measured.",
+        "The project has 185 tests for the Python code and 97 that click through the interface in a browser. In December 2026 all of them passed on Windows: 185 of 185 and 97 of 97. The Python tests also pass on Linux, in Ubuntu under WSL.",
+        "It has not been tried on real CAN hardware, only on the built-in virtual bus. MF4 reading is tested with files Busscript wrote and with two recordings from one kind of data logger, CANedge, and no others.",
+        "The download is for Windows, and it has not been used on a Linux desktop. The .exe is not code-signed, so Windows may say the publisher is unknown.",
+        "A check against an old CANalyzer user guide lists what is still not there. LIN and FlexRay are not supported, and the graph has no measurement cursors.",
+        "Send timing was measured on one Windows PC on the virtual bus. Sending every 10 ms, 99% of gaps were within 0.5 ms of that and the worst was off by 1.4 ms. It has not been measured on hardware.",
       ],
     },
   ],

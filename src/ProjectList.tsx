@@ -23,6 +23,7 @@ type Row = { id: string; repo?: string; picture?: string; contain?: boolean; at?
 // Newest first. The featured one leads whatever its date, and projects with no date are at the end.
 const ROWS: Row[] = [
   { id: "asl", repo: "asl-translator", picture: "asl/poster.jpg", contain: true, pills: [["Poster", media("asl/poster.jpg")]] },
+  { id: "leap", repo: "leapline", picture: "leapline/home.png", at: "0 0" },
   { id: "busscript", picture: "busscript/trace.png", at: "0 0", pills: [["Download", BUSSCRIPT]] },
   { id: "lock", picture: "lock/screens.png", contain: true },
   { id: "volt", repo: "voltforge", picture: "volt/start.jpg" },
@@ -32,7 +33,6 @@ const ROWS: Row[] = [
   { id: "brain" },
   { id: "rocket" },
   { id: "print" },
-  { id: "leap", repo: "leapline", picture: "leapline/home.png", at: "0 0" },
 ];
 const STARS = new Set(["asl", "drone"]);
 

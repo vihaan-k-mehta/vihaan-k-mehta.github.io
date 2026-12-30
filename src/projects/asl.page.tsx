@@ -64,14 +64,20 @@ const page: ProjectPageData = {
       title: "Limits of the published code",
       body: [
         "The published code reads one hand and one sign at a time. It does not use the face or ASL grammar, so it cannot follow a conversation.",
-        "It shows its answer as text.",
+        "It shows its answer on screen as text.",
+      ],
+    },
+    {
+      title: "Changes after the science fair",
+      body: [
+        "In December 2026 two changes were made to the published code with Claude Code. They are not part of the results in my abstract.",
+        "The program is now written to say each new word aloud as well as show it. It also measures every hand point from the wrist, so that where the hand sits in the frame matters less. Both were tested with stand-ins, not yet with a camera and a trained model, and a model trained on the old numbers has to be trained again.",
       ],
     },
     {
       title: "Next steps",
       body: [
-        "One fix is already half written. A function measures every point from the wrist, so that where the hand sits in the frame matters less, but the rest of the code does not call it yet.",
-        "My project notebook lists bigger steps after that: full sentences, better tracking of movement, facial expressions and a version for phones.",
+        "My project notebook lists bigger steps: full sentences, better tracking of movement, facial expressions and a version for phones.",
       ],
     },
   ],

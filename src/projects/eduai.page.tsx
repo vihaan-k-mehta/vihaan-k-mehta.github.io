@@ -27,7 +27,7 @@ const page: ProjectPageData = {
     {
       title: "How it grew",
       body: [
-        "The first version in the commit history had grading, lesson plans, a chat and a check for AI-written text. Everything added after it also went in on December 7.",
+        "The first version in the commit history had grading, lesson plans, a chat and a check for AI-written text. The rest of what the team added also went in on December 7.",
         "The assignment builder and calendar went in first, followed by the connection to Canvas, a learning management system. Scores for each rubric line came next. Class sections, analytics and saved chats were added last.",
       ],
     },
@@ -45,7 +45,7 @@ const page: ProjectPageData = {
       title: "Grading",
       media: { src: "grading.png", alt: "Grading screen with the sample assignment selected, a typed student answer, the rubric text and the Grade with AI button" },
       body: [
-        "Picking a saved assignment fills in its rubric. The teacher pastes in a student's answer, or imports a submission from Canvas, and asks for a suggested grade with written feedback. Another button sends the text to Sapling's detector to estimate whether an AI wrote it.",
+        "Picking a saved assignment fills in its rubric. The teacher pastes in a student's answer, or imports a submission from Canvas, and asks for a suggested grade with written feedback. The grade then waits in a queue until the teacher approves or rejects it. Another button sends the text to Sapling's detector to estimate whether an AI wrote it.",
         "An early version of the Canvas step used the AI's feedback as the comment to the student. It was changed so the teacher has a separate comment box, with the option to copy the AI's text into it. Nothing is posted until the teacher presses the button.",
       ],
       details: [
@@ -55,24 +55,26 @@ const page: ProjectPageData = {
     },
     {
       title: "Lesson planning and chat",
-      media: { src: "calendar.png", alt: "Weekly lesson calendar with the sample assignment placed on it. It was entered as due December 30 and appears on December 29" },
+      media: { src: "calendar.png", alt: "Weekly lesson calendar with the sample assignment on December 30, the day it was entered as due, and two classes added by the teacher" },
       body: [
         "The lesson form takes a topic, subject and grade level and asks the model for a nine-part plan, from learning objectives to a closing activity. Plans can be saved and placed on a weekly calendar.",
-        "The chat can start things too. Ask it to create an assignment or a lesson plan and the reply comes with a button that adds it to the app. Earlier chats are saved in the browser.",
+        "The chat can start things too. Ask it to create an assignment or a lesson plan and the reply comes with a button that adds it to the app. It can also send a student's answer to the grading queue, or put a title on the calendar for a date. Earlier chats are saved in the browser.",
         "A separate analytics screen reads class averages and recent grades from Canvas.",
       ],
     },
     {
-      title: "What did not get finished",
-      media: { src: "overview.png", alt: "EduAI front dashboard with placeholder recent activity entries and five built-in example classes" },
+      title: "Fixed a year later",
+      media: { src: "overview.png", alt: "EduAI front dashboard listing a newly created sample assignment under recent activity, with two classes added" },
       body: [
-        "Our slides planned a custom fine-tuned grading model. The app uses a ready-made model with written instructions instead. The code has no Schoology connection, although the app's front page still mentions one. Lesson plans are not checked against any list of standards.",
-        "Assignments, lesson plans and calendar entries are lost when the page is reloaded. The recent activity list on the first screen is placeholder text, and the classes it counts are built-in examples.",
+        "In December 2026 the gaps below were fixed with Claude Code. Assignments, lesson plans, calendar entries and classes now stay after a reload. Recent activity lists what the teacher did, and classes are ones the teacher adds. Grades from the chat reach the approval queue, auto-scheduled lessons keep their plan, and a due date no longer shows a day early.",
+        "These changes were checked with stand-in AI replies, not with the real AI service.",
       ],
-      details: [
-        "The chat greeting offers to grade work and schedule things, but neither is wired to the grading queue or the calendar, so the queue for approving AI grades never fills.",
-        "Auto-schedule requests a lesson plan and then puts only numbered titles on the calendar.",
-        "Due dates are read as midnight UTC. On a computer set to Pacific time, a date typed as December 30 shows as December 29.",
+    },
+    {
+      title: "What did not get finished",
+      body: [
+        "Our slides planned a custom fine-tuned grading model. The app uses a ready-made model with written instructions instead. The code has no Schoology connection. Lesson plans are not checked against any list of standards.",
+        "Work is saved only in the browser it was made in. There are no accounts or shared database, so it cannot be opened from another computer.",
       ],
     },
   ],
