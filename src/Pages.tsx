@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Heading } from "./air";
 import { CUBE, MATH, PROJECTS, type Project } from "./data";
-import { PROJECT_PAGES, pageHref } from "./projects";
+import { pageHref } from "./projects";
+import { Bench, ProjectList, Showcases, Sky } from "./ProjectList";
 import { Timeline } from "./Timeline";
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
@@ -28,52 +29,15 @@ const CURRENT: [id: string, image: string, steps: [state: "In progress" | "Next"
   ["spoon", "spoon/v2-angle.jpg", [["In progress", "Working on it for Science Fair 2027"], ["Next", "Test it on a motorized rig instead of on people"]]],
 ];
 
-// Pictures beside the project rows. A project without one shows its big number instead.
-const THUMB: Record<string, string> = {
-  busscript: "busscript/trace.png",
-  volt: "volt/start.jpg",
-  eduai: "eduai/overview.png",
-  asl: "asl/poster.jpg",
-  drone: "drone/fair-board.jpg",
-  lock: "lock/screens.png", leap: "leapline/home.png",
-};
-const FAIR = new Set(["asl", "drone"]);
-
-// Newest first. Projects with no date are at the end.
-const SOFTWARE = ["busscript", "volt", "eduai", "asl", "drone", "leap"];
-const OTHER = ["lock", "tags", "brain", "rocket", "print"];
-
-const Entry = ({ p }: { p: Project }) => {
-  const href = pageHref(p.id);
-  return (
-    <li className="panel entry">
-      {THUMB[p.id]
-        ? <img className={p.id === "lock" ? "left" : undefined} src={media(THUMB[p.id])} alt="" loading="lazy" />
-        : <div className="figure" aria-hidden="true"><b>{p.fact[0]}</b><span>{p.fact[1]}</span></div>}
-      <div>
-        <p className="eyebrow">{PROJECT_PAGES[p.id]?.dates ?? p.when}</p>
-        <h3>
-          {FAIR.has(p.id) && <span className="star" role="img" aria-label="Science fair project">★</span>}
-          {href ? <a href={href}>{p.name}</a> : p.name}
-        </h3>
-        <Tags p={p} />
-        <p className="dim">{p.what}</p>
-        {(href || p.links) && (
-          <p className="links">
-            {href && <a className="btn solid" href={href}>Read more</a>}
-            {p.links?.map(([l, h]) => <a className="btn" key={h} href={h}>{l}</a>)}
-          </p>
-        )}
-      </div>
-    </li>
-  );
-};
-
 export const ProjectsPage = () => (
   <>
-    <section className="deep d0">
-      <div className="wrap">
-        <PageHead label="In the hangar" title="Projects">What I'm working on now, then everything else. A ★ marks a science fair project.</PageHead>
+    <Sky />
+    <header className="pl-wrap pl-head">
+      <p className="eyebrow marked">In the hangar</p>
+      <Heading text="Projects" />
+    </header>
+    <section className="pl-sec">
+      <div className="pl-wrap">
         <Heading as="h2" text="Current" />
         <div className="pair">
           {CURRENT.map(([id, image, steps]) => {
@@ -98,17 +62,14 @@ export const ProjectsPage = () => (
         </div>
       </div>
     </section>
-    <section className="deep d1">
-      <div className="wrap">
-        <Heading as="h2" text="Software" />
-        <ul className="entries">{pick(SOFTWARE).map((p) => <Entry key={p.id} p={p} />)}</ul>
-      </div>
+    <section className="pl-sec">
+      <div className="pl-wrap"><Showcases /></div>
     </section>
-    <section className="deep d2">
-      <div className="wrap">
-        <Heading as="h2" text="Research, aerospace and business" />
-        <ul className="entries">{pick(OTHER).map((p) => <Entry key={p.id} p={p} />)}</ul>
-      </div>
+    <section className="pl-sec">
+      <div className="pl-wrap"><ProjectList /></div>
+    </section>
+    <section className="pl-sec">
+      <Bench />
     </section>
   </>
 );

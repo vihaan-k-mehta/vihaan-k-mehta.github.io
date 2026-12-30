@@ -5,6 +5,7 @@ import { BusScope } from "./BusScope";
 import { Heading, Plane } from "./air";
 import { CUBE, TKD } from "./data";
 import { ExperiencePage, PageHead, ProjectsPage, pick } from "./Pages";
+import { GitHubMark } from "./ProjectList";
 import { ProjectPage } from "./ProjectPage";
 import { PROJECT_PAGES, pageHref } from "./projects";
 
@@ -218,6 +219,10 @@ const CurrentWork = () => (
           <div>
             <h3>{pick(["spoon"])[0].name}</h3>
             <p className="dim">{pick(["spoon"])[0].what}</p>
+            <p className="credit">
+              Version 1 gimbal design: Gear Driven 2-DOF Pan-Tilt Servo Gimbal,{" "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>.
+            </p>
           </div>
         </article>
       </div>
@@ -292,11 +297,17 @@ export function Site() {
       </main>
       {page !== "home" && <Airport />}
       <footer>
-        <nav aria-label="Footer">{PAGES.map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}</nav>
-        <span className="eyebrow">Find me:</span>
-        <a href={GITHUB}>GitHub</a>
-        <a href={BUSSCRIPT}>Busscript</a>
-        <span>Vihaan Mehta, San Jose, California</span>
+        <div className="foot-in">
+          <p className="eyebrow marked">Get in touch</p>
+          <p className="foot-row">
+            <a className="foot-pill" href={BUSSCRIPT}>Busscript</a>
+            <a className="foot-icon" href={GITHUB} aria-label="GitHub"><GitHubMark /></a>
+          </p>
+          <div className="foot-base">
+            <span>{new Date().getFullYear()} Vihaan Mehta, San Jose, California</span>
+            <nav aria-label="Footer">{PAGES.map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}</nav>
+          </div>
+        </div>
       </footer>
     </div>
   );
