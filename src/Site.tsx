@@ -31,8 +31,8 @@ const fromHash = (): Route => {
 };
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
-const GITHUB = "https://github.com/vihaan-k-mehta";
-const BUSSCRIPT = "https://vihaan-k-mehta.github.io/busscript.github.io/";
+const GITHUB = "https://github.com/vihaankmehta";
+const BUSSCRIPT = "https://vihaankmehta.github.io/busscript.github.io/";
 
 function traces(f: number) {
   const fs = 100, w = Math.tan((Math.PI * 2) / fs), n = 1 / (1 + Math.SQRT2 * w + w * w);
@@ -107,10 +107,6 @@ function Home() {
   return (
     <>
       <section className="landing">
-        <p className="happening">
-          <span className="pulse-dot" aria-hidden="true" />
-          <b>FLIGHT STATUS:</b> teaching a <a href="#duck">duck robot</a> to walk <i>|</i> working on SteadySpoon
-        </p>
         <div className="bento">
           <div className="side rise" style={{ animationDelay: ".1s" }}>
             <article className="tile lead">
@@ -250,7 +246,7 @@ const Duck = () => (
     <div className="duck-top">
       <DuckPhoto />
       <div>
-        <p>It started from the open-source <a href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> by apirrone. I've been working on a new head and a battery layout, with help from my dad.</p>
+        <p>It started from the open-source <a href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> by apirrone. I've been working on a new head and a battery layout.</p>
         <p>It runs on 14 joint targets sent 50 times a second.</p>
         <h2>How it learns</h2>
         <p>Training uses PPO, a standard reinforcement learning method, with 2,048 simulated robots practicing at once. The software is built on <a href="https://github.com/pollen-robotics/microduck_rl">microduck_rl</a> by Pollen Robotics.</p>

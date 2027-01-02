@@ -6,7 +6,7 @@ const page: ProjectPageData = {
   dates: "May 2026 – June 2026",
   affiliation: "Independent",
   links: [
-    { intro: "All code can be found here:", label: "github.com/vihaan-k-mehta/voltforge", href: "https://github.com/vihaan-k-mehta/voltforge" },
+    { intro: "All code can be found here:", label: "github.com/vihaankmehta/voltforge", href: "https://github.com/vihaankmehta/voltforge" },
   ],
   intro: [
     "VoltForge is a browser app for putting together an emoto on screen before buying any parts. An emoto is a small electric bike somewhere between an e-bike and a dirt bike. You choose parts from a list, they appear in a 3D view, the price adds up, and a warning shows when two of them do not match.",

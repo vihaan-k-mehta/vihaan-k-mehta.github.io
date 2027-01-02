@@ -6,7 +6,7 @@ const page: ProjectPageData = {
   dates: "September 2025 – December 2025",
   affiliation: "Science fair project: 3rd place at Synopsys and the IEEE Electrotechnology Award",
   links: [
-    { intro: "The published code, set up for ten words, is", label: "on GitHub", href: "https://github.com/vihaan-k-mehta/asl-translator" },
+    { intro: "The published code, set up for ten words, is", label: "on GitHub", href: "https://github.com/vihaankmehta/asl-translator" },
   ],
   intro: [
     "American Sign Language is a complete language with its own grammar, signed with the hands and the face. Someone who signs can still get stuck when the other person does not, for example in a shop or at a doctor's office, where an interpreter is not always available.",

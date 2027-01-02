@@ -24,8 +24,8 @@ const ITEMS: Item[] = [
     note: "A browser app for putting an emoto together in 3D." },
   { id: "bus", band: "software", name: "Busscript", when: "October 2026", from: 2026.75, to: 2026.86,
     note: "A CAN bus analyzer with its own scripting language, packaged as a Windows app." },
-  { id: "lock", band: "robot", name: "Snack cabinet lock", when: "September 2026, on hold", from: 2026.67, to: NOW, hold: true,
-    note: "A Raspberry Pi lock meant to open when my phone taps the reader. The phone check has worked on real hardware. On hold for now." },
+  { id: "lock", band: "robot", name: "Snack cabinet lock", when: "September 2026", from: 2026.67, to: NOW,
+    note: "A Raspberry Pi lock meant to open when my phone taps the reader. The phone check has worked on real hardware." },
   { id: "duck", band: "robot", name: "Duck robot", when: "2026 to present", from: 2026.55, to: NOW,
     note: "A two-legged robot learning to walk in simulation." },
 ];

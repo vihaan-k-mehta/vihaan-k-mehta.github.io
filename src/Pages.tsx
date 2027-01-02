@@ -103,8 +103,13 @@ const math: Line[] = MATH.map((m) => {
 export const ExperiencePage = () => (
   <>
     <section className="deep d0">
+      <div className="wrap" style={{ paddingBottom: 0 }}>
+        <PageHead label="Logbook" title="Experience">A flight log of when everything happened, then awards and skills.</PageHead>
+      </div>
+    </section>
+    <Timeline />
+    <section className="deep d0">
       <div className="wrap">
-        <PageHead label="Logbook" title="Experience">Awards and skills, then a flight log of when everything happened.</PageHead>
         <div className="honors">
           <Honor kind="software" field="Engineering research" title="Science fair" wide>
             <Lines name="Synopsys Science Fair" lines={[["3rd place, real-time ASL translator", "2026"], ["3rd place, DisasterConnect", "2025"]]} />
@@ -141,6 +146,5 @@ export const ExperiencePage = () => (
         </div>
       </div>
     </section>
-    <Timeline />
   </>
 );

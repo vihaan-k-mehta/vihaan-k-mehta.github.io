@@ -6,8 +6,8 @@ const page: ProjectPageData = {
   dates: "October 2026",
   affiliation: "Independent",
   links: [
-    { intro: "You can download it from the", label: "Busscript page", href: "https://vihaan-k-mehta.github.io/busscript.github.io/" },
-    { intro: "All code can be found in the", label: "GitHub repository", href: "https://github.com/vihaan-k-mehta/busscript.github.io" },
+    { intro: "You can download it from the", label: "Busscript page", href: "https://vihaankmehta.github.io/busscript.github.io/" },
+    { intro: "All code can be found in the", label: "GitHub repository", href: "https://github.com/vihaankmehta/busscript.github.io" },
   ],
   intro: [
     "Busscript is a CAN bus analyzer in the style of Vector CANalyzer, with its own scripting language, REST and MCP servers, OBD-II, UDS and J1939 support, and imports for MF4, ASC, BLF, candump, TRC and CSV. It is packaged as a single Windows app.",

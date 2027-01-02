@@ -4,8 +4,8 @@ import { PROJECTS, type Project } from "./data";
 import { PROJECT_PAGES, pageHref } from "./projects";
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
-const GITHUB = "https://github.com/vihaan-k-mehta";
-const BUSSCRIPT = "https://vihaan-k-mehta.github.io/busscript.github.io/";
+const GITHUB = "https://github.com/vihaankmehta";
+const BUSSCRIPT = "https://vihaankmehta.github.io/busscript.github.io/";
 
 export const GitHubMark = () => (
   <svg viewBox="0 0 16 16" aria-hidden="true">

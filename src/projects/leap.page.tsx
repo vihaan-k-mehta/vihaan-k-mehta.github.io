@@ -6,8 +6,8 @@ const page: ProjectPageData = {
   dates: "November 2026",
   affiliation: "Independent",
   links: [
-    { intro: "You can use it in a browser at", label: "vihaan-k-mehta.github.io/leapline", href: "https://vihaan-k-mehta.github.io/leapline/" },
-    { intro: "All code can be found here:", label: "github.com/vihaan-k-mehta/leapline", href: "https://github.com/vihaan-k-mehta/leapline" },
+    { intro: "You can use it in a browser at", label: "vihaankmehta.github.io/leapline", href: "https://vihaankmehta.github.io/leapline/" },
+    { intro: "All code can be found here:", label: "github.com/vihaankmehta/leapline", href: "https://github.com/vihaankmehta/leapline" },
   ],
   intro: [
     "Leapline is a web app that measures how high you can jump and gives you a training plan to jump higher. It runs in a phone's browser and can be added to the home screen.",

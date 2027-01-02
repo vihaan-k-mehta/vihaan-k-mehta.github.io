@@ -3,7 +3,7 @@ export type Link = [label: string, href: string];
 export type Kind = "robot" | "software" | "research" | "business";
 export type Project = { id: string; when: string; name: string; kind: Kind; fact: [big: string, small: string]; tags: string[]; what: string; links?: Link[] };
 
-const GH = "https://github.com/vihaan-k-mehta/";
+const GH = "https://github.com/vihaankmehta/";
 
 export const PROJECTS: Project[] = [
   { id: "duck", when: "Now", name: "Open Duck Mini walking robot", kind: "robot", fact: ["14", "joints, driven 50 times a second"], tags: ["Robotics", "Reinforcement learning"],
@@ -13,7 +13,7 @@ export const PROJECTS: Project[] = [
     what: "My Science Fair 2027 project: a spoon for people with essential tremor, to be tested on a motorized rig instead of on people." },
   { id: "busscript", when: "Oct 2026", name: "Busscript", kind: "software", fact: ["6", "recording formats it imports"], tags: ["Done", "Python", "React"],
     what: "A CAN bus analyzer in the style of Vector CANalyzer, with its own scripting language, REST and MCP servers, OBD-II, UDS and J1939 support, and imports for MF4, ASC, BLF, candump, TRC and CSV. Packaged as a single Windows app.",
-    links: [["Download page", "https://vihaan-k-mehta.github.io/busscript.github.io/"]] },
+    links: [["Download page", "https://vihaankmehta.github.io/busscript.github.io/"]] },
   { id: "lock", when: "Sep 2026", name: "Phone-unlocked snack cabinet", kind: "robot", fact: ["12 V", "latch, opened by a phone"], tags: ["On hold", "Raspberry Pi 3B", "NFC"],
     what: "A custom Android app sends a rotating six-digit code to an RC522 card reader. Phone unlock is proven on real hardware, and I wrote the controller for the reader, a 3.5-inch display and a 12 V latch." },
   { id: "asl", when: "Science fair", name: "Real-time ASL translator", kind: "software", fact: ["2,700+", "words"], tags: ["3rd place, Synopsys", "IEEE Electrotechnology Award"],

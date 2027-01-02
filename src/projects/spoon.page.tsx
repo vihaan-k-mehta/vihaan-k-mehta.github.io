@@ -8,7 +8,7 @@ const spoon: ProjectPageData = {
   intro: [
     "I am building a spoon for people with essential tremor, a condition that makes the hands shake. A motion sensor in the handle feels the shaking, and two small servos tilt the spoon the other way. The goal is to take out the fast shaking and leave alone the slower movement of lifting food to your mouth.",
     "I began researching the idea in September 2026 and was wiring a first version in October. By late December a 3D-printed version was running. I have not measured how much it helps, so there are no results on this page.",
-    "A teacher agreed to sponsor the project. My dad soldered the pins onto a new Arduino after I fried the first one. An AI coding assistant did a large part of the work, including the research, the CAD scripts, the firmware and the simulation. I printed and assembled the parts and told it what did not work.",
+    "A teacher agreed to sponsor the project. An AI coding assistant did a large part of the work, including the research, the CAD scripts, the firmware and the simulation. I printed and assembled the parts and told it what did not work.",
   ],
   banner: [
     { src: "parts.png", alt: "CAD render of the newest printed parts: the bracket for the second servo, two small clamp plates and a one-piece spoon with a round bowl." },

@@ -4,7 +4,7 @@ const page: ProjectPageData = {
   id: "duck",
   title: "Teaching a duck to walk",
   dates: "October 2026 – present",
-  affiliation: "Home project, with my dad",
+  affiliation: "Home project",
   links: [
     { intro: "The robot starts from", label: "Open Duck Mini v2 by apirrone", href: "https://github.com/apirrone/Open_Duck_Mini" },
     { intro: "The training code builds on", label: "microduck_rl by Pollen Robotics", href: "https://github.com/pollen-robotics/microduck_rl" },
@@ -133,7 +133,7 @@ const page: ProjectPageData = {
     {
       title: "A new head and battery layout",
       body: [
-        "I've been working on a new head and a battery layout, with help from my dad.",
+        "I've been working on a new head and a battery layout.",
         "For the battery we compared two spots in simulation, inside the back cover and inside a front cover on the chest. Shove tests slightly favored the front, but they were too small to be sure. The back was far better at getting up from lying face up and at walking backward, so we chose the back.",
       ],
       table: {
