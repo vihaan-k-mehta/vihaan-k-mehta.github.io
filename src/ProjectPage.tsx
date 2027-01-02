@@ -54,15 +54,15 @@ function Block({ id, s, i }: { id: string; s: Section; i: number }) {
   );
 }
 
-export function ProjectPage({ data }: { data: ProjectPageData }) {
+export function ProjectPage({ data, top }: { data: ProjectPageData; top?: boolean }) {
   const { id, banner, feature } = data;
   const url = (f: string) => `${import.meta.env.BASE_URL}media/${id}/${f}`;
-  const back = <a className="pj-top-back plain" href="#projects">← Projects</a>;
+  const back = !top && <a className="pj-top-back plain" href="#projects">← Projects</a>;
   const head = (
     <>
       <Heading text={data.title} />
       <p className="pj-meta">{data.dates}</p>
-      <p className="pj-meta">{data.affiliation}</p>
+      {data.affiliation && <p className="pj-meta">{data.affiliation}</p>}
     </>
   );
   const words = (
@@ -118,7 +118,7 @@ export function ProjectPage({ data }: { data: ProjectPageData }) {
         {data.gallery && data.gallery.length > 0 && (
           <div className="pj-gallery">{data.gallery.map((m) => <div key={m.src}><Figure id={id} item={m} /></div>)}</div>
         )}
-        <p className="pj-tools"><b>Tools:</b> {data.tools.join(" · ")}</p>
+        {data.tools.length > 0 && <p className="pj-tools"><b>Tools:</b> {data.tools.join(" · ")}</p>}
 
         {data.other && data.other.length > 0 && (
           <div className="pj-other">
@@ -134,7 +134,7 @@ export function ProjectPage({ data }: { data: ProjectPageData }) {
             ))}
           </div>
         )}
-        <a className="pj-back" href="#projects">← Back to projects</a>
+        {!top && <a className="pj-back" href="#projects">← Back to projects</a>}
       </div>
     </article>
   );

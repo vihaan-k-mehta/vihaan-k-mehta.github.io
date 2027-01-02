@@ -11,7 +11,7 @@ export type ProjectPageData = {
   id: string; // same as the id in data.ts ("cubing" for Speedcubing)
   title: string;
   dates: string; // "September 2025 – December 2025"
-  affiliation: string; // "Independent", "Team of four", an event
+  affiliation?: string; // "Independent", "Team of four", an event
   links?: { intro: string; label: string; href: string }[];
   intro: string[]; // 2 or 3 paragraphs
   note?: string;

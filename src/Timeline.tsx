@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { pageHref } from "./projects";
 import { Heading, Plane } from "./air";
 
-type Band = "sport" | "software" | "robot" | "other";
+type Band = "software" | "robot" | "other";
 type Item = { id: string; band: Band; name: string; when: string; from: number; to: number; note: string; hold?: boolean };
 
 const NOW = 2027;
@@ -10,36 +10,41 @@ const NOW = 2027;
 // Dates come from my master sheet. School-year entries are placed by grade (8th grade is 2026-27),
 // and software without a date in the sheet uses the month its GitHub repository was created.
 const ITEMS: Item[] = [
-  { id: "tkd", band: "sport", name: "Taekwondo", when: "2019 to present", from: 2019.5, to: NOW,
-    note: "Training at Exceed Martial Arts Center. 1st Dan black belt, more than 50 competitions, and I help teach the youngest class on Saturdays." },
-  { id: "math", band: "other", name: "Math contests", when: "6th grade to present", from: 2024.65, to: NOW,
-    note: "MathCounts school representative, Math Olympiad, and Noetic Learning Honor Roll in 7th grade." },
-  { id: "tags", band: "other", name: "Dog tag business", when: "Since 2022", from: 2022, to: NOW,
-    note: "A CNC-engraved tag business co-founded with my older sister. The profit bought our taekwondo team's sparring helmets for Nationals." },
-  { id: "eduai", band: "software", name: "EduAI", when: "7th grade", from: 2025.93, to: 2026.4,
-    note: "A web app for teachers, built by a team of four at a school AI hackathon." },
-  { id: "asl", band: "software", name: "ASL translator", when: "2026", from: 2026.17, to: 2026.4,
+  { id: "tkd", band: "other", name: "Taekwondo", when: "2019 to present", from: 2019.5, to: NOW,
+    note: "Training at Exceed Martial Arts Center. 1st Dan black belt, more than 50 competitions, and I assist the youngest class on Saturdays." },
+  { id: "math", band: "other", name: "Math contests", when: "2024 to present", from: 2024.65, to: NOW,
+    note: "MathCounts school representative and Noetic Learning Honor Roll." },
+  { id: "brain", band: "other", name: "Video games study", when: "2026", from: 2026.3, to: 2026.37,
+    note: "A case study on how video games affect the adolescent brain." },
+  { id: "drone", band: "software", name: "DisasterConnect", when: "2024 – 2025", from: 2024.75, to: 2025.2,
+    note: "Two phone apps that send a stranded person's needs and location over Bluetooth. 3rd place at Synopsys." },
+  { id: "asl", band: "software", name: "ASL translator", when: "2025", from: 2025.67, to: 2025.99,
     note: "Sign language to speech across more than 2,700 words. 3rd place at Synopsys and an IEEE Electrotechnology Award." },
-  { id: "volt", band: "software", name: "VoltForge", when: "2026", from: 2026.42, to: 2026.65,
+  { id: "eduai", band: "software", name: "EduAI", when: "2025", from: 2025.92, to: 2026,
+    note: "A web app for teachers, built by a team of four at a school AI hackathon." },
+  { id: "volt", band: "software", name: "VoltForge", when: "2026", from: 2026.33, to: 2026.5,
     note: "A browser app for putting an emoto together in 3D." },
-  { id: "bus", band: "software", name: "Busscript", when: "October 2026", from: 2026.75, to: 2026.86,
+  { id: "bus", band: "software", name: "Busscript", when: "2026", from: 2026.75, to: 2026.83,
     note: "A CAN bus analyzer with its own scripting language, packaged as a Windows app." },
-  { id: "lock", band: "robot", name: "Snack cabinet lock", when: "September 2026", from: 2026.67, to: NOW,
+  { id: "leap", band: "software", name: "Leapline", when: "2026", from: 2026.83, to: 2026.92,
+    note: "A free vertical jump trainer and tester." },
+  { id: "lock", band: "robot", name: "Snack cabinet lock", when: "2026", from: 2026.67, to: NOW,
     note: "A Raspberry Pi lock meant to open when my phone taps the reader. The phone check has worked on real hardware." },
-  { id: "duck", band: "robot", name: "Duck robot", when: "2026 to present", from: 2026.55, to: NOW,
+  { id: "spoon", band: "robot", name: "SteadySpoon", when: "2026 to present", from: 2026.67, to: NOW,
+    note: "A spoon designed to counteract hand shaking for people with essential tremor." },
+  { id: "duck", band: "robot", name: "Duck robot", when: "2026 to present", from: 2026.75, to: NOW,
     note: "A two-legged robot learning to walk in simulation." },
 ];
 
 const BANDS: [Band, string][] = [
-  ["sport", "Sport"],
+  ["other", "Other"],
   ["software", "Software"],
   ["robot", "Robotics"],
-  ["other", "Math and business"],
 ];
 
-// Where each year sits, in percent of the chart. The early years are squeezed and 2026 gets
-// the most room, because that is where most of the flights are.
-const STOPS: [year: number, at: number][] = [[2019, 0], [2024, 18], [2026, 45], [NOW, 100]];
+// Where each year sits, in percent of the chart. From 2024 on every year is the same width.
+// 2019 to 2024 is cut short, for taekwondo, and the scale marks the break.
+const STOPS: [year: number, at: number][] = [[2019, 0], [2024, 10], [NOW, 100]];
 const between = (v: number, from: 0 | 1, to: 0 | 1) => {
   const n = Math.max(1, STOPS.findIndex((s) => v <= s[from]));
   const a = STOPS[n - 1], b = STOPS[n];
@@ -48,7 +53,7 @@ const between = (v: number, from: 0 | 1, to: 0 | 1) => {
 const x = (t: number) => between(t, 0, 1);
 const yearAt = (p: number) => Math.floor(between(p, 1, 0));
 
-const AWARDS: Item = { id: "asl-awards", band: "software", name: "Science fair awards", when: "ASL translator", from: 2026.4, to: 2026.4,
+const AWARDS: Item = { id: "asl-awards", band: "software", name: "Science fair awards", when: "ASL translator", from: 2026.17, to: 2026.17,
   note: "3rd place at the Synopsys Science Fair and the IEEE Electrotechnology Award, for the ASL translator." };
 
 // Flights are numbered in order of starting date.
@@ -97,7 +102,7 @@ export function Timeline() {
     <section className="timeline" aria-labelledby="tl">
       <div className="inner">
         <header className="tl-head">
-          <Heading as="h2" id="tl" text="Flight log" />
+          <Heading id="tl" text="Flight log" />
           <button className="btn" onClick={() => setRun(run + 1)}>Replay</button>
         </header>
         <p className="dim">What I've worked on and when. Pick a flight to learn more!</p>
@@ -123,7 +128,7 @@ export function Timeline() {
                         </button>
                         {i.id === "asl" && (
                           <button className="award" aria-expanded={open?.id === AWARDS.id} aria-label="Science fair awards for the ASL translator"
-                            onClick={() => setOpen(open?.id === AWARDS.id ? null : AWARDS)} style={{ left: `${right}%` }}>
+                            onClick={() => setOpen(open?.id === AWARDS.id ? null : AWARDS)} style={{ left: `${x(AWARDS.from)}%` }}>
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                               <path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1-6.4-3.5-6.4 3.5 1.4-7.1-5.3-5 7.2-.9Z" />
                             </svg>
@@ -137,6 +142,7 @@ export function Timeline() {
               </div>
             ))}
             <div className="scale" aria-hidden="true">
+              <span style={{ left: `${x(2024) / 2}%` }}>//</span>
               {[2019, 2024, 2025, 2026, 2027].map((y) => (
                 <span key={y} style={{ left: `${x(y)}%` }}>{y === NOW ? "now" : y}</span>
               ))}

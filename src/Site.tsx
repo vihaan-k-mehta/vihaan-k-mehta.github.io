@@ -3,9 +3,8 @@ import "./site.css";
 import { Airport } from "./Airport";
 import { BusScope } from "./BusScope";
 import { Heading, Plane } from "./air";
-import { CUBE, TKD } from "./data";
+import { CUBE, PROJECTS, TKD } from "./data";
 import { ExperiencePage, PageHead, ProjectsPage, pick } from "./Pages";
-import { GitHubMark } from "./ProjectList";
 import { ProjectPage } from "./ProjectPage";
 import { PROJECT_PAGES, pageHref } from "./projects";
 
@@ -13,7 +12,7 @@ const PAGES = [
   ["home", "Home"],
   ["projects", "Projects"],
   ["experience", "Experience"],
-  ["duck", "Duck robot"],
+  ["speedcubing", "Speedcubing"],
   ["taekwondo", "Taekwondo"],
 ] as const;
 type Page = (typeof PAGES)[number][0];
@@ -21,8 +20,13 @@ type Route = { page: Page | "project"; id?: string };
 
 // Addresses from earlier versions of the site still work.
 const OLD: Record<string, Page> = { awards: "experience", about: "experience" };
+const RESUME = `${import.meta.env.BASE_URL}Vihaan_Mehta_Resume.pdf`;
+const EMAIL = "vihaanmehta3102@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/vihaankmehta";
 const fromHash = (): Route => {
   const h = window.location.hash.replace("#", "");
+  if (h === "duck") return { page: "project", id: "duck" };
+  if (h === "project/cubing") return { page: "speedcubing" };
   if (h.startsWith("project/")) {
     const id = h.slice("project/".length);
     return Object.prototype.hasOwnProperty.call(PROJECT_PAGES, id) ? { page: "project", id } : { page: "projects" };
@@ -33,39 +37,6 @@ const fromHash = (): Route => {
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
 const GITHUB = "https://github.com/vihaankmehta";
 const BUSSCRIPT = "https://vihaankmehta.github.io/busscript.github.io/";
-
-function traces(f: number) {
-  const fs = 100, w = Math.tan((Math.PI * 2) / fs), n = 1 / (1 + Math.SQRT2 * w + w * w);
-  const b0 = w * w * n, a1 = 2 * (w * w - 1) * n, a2 = (1 - Math.SQRT2 * w + w * w) * n;
-  let x1 = 0, x2 = 0, y1 = 0, y2 = 0, raw = "", smooth = "";
-  for (let i = -300; i <= 500; i++) {
-    const t = i / fs;
-    const x = 62 * Math.sin(2 * Math.PI * 0.35 * t) + 34 * Math.sin(2 * Math.PI * f * t);
-    const y = b0 * x + 2 * b0 * x1 + b0 * x2 - a1 * y1 - a2 * y2;
-    x2 = x1; x1 = x; y2 = y1; y1 = y;
-    if (i >= 0) {
-      const c = `${i === 0 ? "M" : "L"}${i * 2} `;
-      raw += c + (130 - x).toFixed(1);
-      smooth += c + (130 - y).toFixed(1);
-    }
-  }
-  return { raw, smooth };
-}
-
-function Tremor() {
-  const [f, setF] = useState(6);
-  const { raw, smooth } = traces(f);
-  return (
-    <div className="tremor">
-      <span className="readout">tremor {f} Hz | simulated signal, not a test result</span>
-      <svg viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="A shaky simulated hand movement and a much smoother filtered line">
-        <path d={raw} fill="none" stroke="#7fb0f0" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        <path className="trace" d={smooth} fill="none" stroke="#fff" strokeWidth="3" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <input aria-label="Tremor speed" type="range" min={3} max={12} step={0.5} value={f} onChange={(e) => setF(Number(e.target.value))} />
-    </div>
-  );
-}
 
 // A rocket, for badges.
 const RocketIcon = () => (
@@ -98,11 +69,6 @@ function Clip({ name, label }: { name: string; label: string }) {
   );
 }
 
-const DuckPhoto = () => (
-  <img className="photo" src={media("duck_photo.jpg")} width={520} height={660}
-    alt="A small two-legged robot with a white 3D-printed head, lattice body and black feet" />
-);
-
 function Home() {
   return (
     <>
@@ -110,7 +76,7 @@ function Home() {
         <div className="bento">
           <div className="side rise" style={{ animationDelay: ".1s" }}>
             <article className="tile lead">
-              <div className="visual"><Tremor /></div>
+              <div className="visual"><img className="shot cover" src={media("spoon/v2-angle.jpg")} alt="The SteadySpoon prototype" /></div>
               <div className="text">
                 <h2>{pageHref("spoon") ? <a href={pageHref("spoon")}>{pick(["spoon"])[0].name}</a> : pick(["spoon"])[0].name}</h2>
                 <p>My Science Fair 2027 project: take out the shake without fighting the movement you meant to make.</p>
@@ -121,35 +87,33 @@ function Home() {
                 <div className="visual"><BusScope /></div>
                 <div className="text"><h2>Busscript</h2></div>
               </a>
-              <a className="tile" href={pageHref("eduai") ?? "#projects"}>
-                <div className="visual"><img className="shot" src={media("eduai/overview.png")} alt="EduAI's home screen for a teacher" /></div>
-                <div className="text"><h2>EduAI</h2></div>
+              <a className="tile" href={pageHref("asl") ?? "#projects"}>
+                <div className="visual"><img className="shot left" src={media("asl/interface.png")} alt="Gestura's sign to text screen, with a camera view and a vocabulary of 2,700+ signs" /></div>
+                <div className="text"><h2>Gestura</h2></div>
               </a>
             </div>
           </div>
 
           <section className="me sea rise">
-            <img className="portrait" src={media("duck_photo.jpg")} alt="My two-legged robot with a white 3D-printed head and lattice body" />
+            <img className="portrait" src={media("me.jpg")} alt="Vihaan Mehta" />
             <p className="eyebrow">Robotics &amp; Software</p>
             <h1>Vihaan Mehta</h1>
             <p className="blurb">
-              Hello! I'm an 8th grader interested in robotics, aerospace and software. I build things to find out how they move,
-              and I compete in taekwondo, math and speedcubing. Feel free to take a look.
+              Hello! I'm a rising high schooler interested in robotics, aerospace and software. I also compete in taekwondo,
+              math and speedcubing. Feel free to take a look!
             </p>
             <div className="actions">
-              <a className="btn solid" href="#duck">See the robot</a>
-              <a className="btn" href="#projects">Browse projects</a>
-              <a className="btn" href={GITHUB}>GitHub</a>
+              <a className="btn solid" href="#projects">Browse projects</a>
+              <a className="btn" href={RESUME} download>Download resume</a>
             </div>
             <dl className="stats">
-              <div><dt>3rd places at Synopsys</dt><dd>2</dd></div>
-              <div><dt>Taekwondo black belt</dt><dd>1st Dan</dd></div>
-              <div><dt>Cubing competitions</dt><dd>5</dd></div>
+              <div><dt>Independent projects</dt><dd>{PROJECTS.filter((p) => p.id !== "eduai" && p.id !== "brain").length}</dd></div>
+              <div><dt>Research awards</dt><dd>3</dd></div>
             </dl>
           </section>
 
           <div className="side rise" style={{ animationDelay: ".2s" }}>
-            <a className="tile lead" href="#duck">
+            <a className="tile lead" href="#project/duck">
               <div className="visual">
                 <video autoPlay muted loop playsInline poster={media("duck_walk.jpg")} aria-label="The duck robot walking in simulation">
                   <source src={media("duck_walk.mp4")} type="video/mp4" />
@@ -165,7 +129,7 @@ function Home() {
               <div className="visual"><CubeBars /></div>
               <div className="text">
                 <p className="eyebrow">Best averages, seconds</p>
-                <h2><a href={pageHref("cubing") ?? "#experience"}>Speedcubing</a></h2>
+                <h2><a href="#speedcubing">Speedcubing</a></h2>
               </div>
             </article>
           </div>
@@ -183,7 +147,7 @@ const CurrentWork = () => (
     <div className="inner">
       <Heading as="h2" id="cw" text="Current work" />
       <div className="pair">
-        <a className="panel current" href="#duck">
+        <a className="panel current" href="#project/duck">
           <div className="two">
             <figure>
               <img src={media("duck/real.jpg")} alt="My duck robot with its white 3D-printed head and lattice body, seen from the side" />
@@ -228,7 +192,7 @@ const CurrentWork = () => (
 
 const Taekwondo = () => (
   <div className="wrap">
-    <PageHead label="Sport" title="Taekwondo">1st Dan black belt. I've trained at Exceed Martial Arts Center since summer 2019 and competed more than 50 times.</PageHead>
+    <PageHead label="Sport" title="Taekwondo">1st Dan black belt. I've trained at Exceed Martial Arts Center since summer 2019, and competed over 50 times. I also assist the youngest class, aged 4-6.</PageHead>
     <ol className="years">
       {TKD.map(([y, r]) => (
         <li key={y}>
@@ -237,29 +201,6 @@ const Taekwondo = () => (
         </li>
       ))}
     </ol>
-  </div>
-);
-
-const Duck = () => (
-  <div className="wrap duck">
-    <Heading text="Teaching a duck to walk" />
-    <div className="duck-top">
-      <DuckPhoto />
-      <div>
-        <p>It started from the open-source <a href="https://github.com/apirrone/Open_Duck_Mini">Open Duck Mini v2</a> by apirrone. I've been working on a new head and a battery layout.</p>
-        <p>It runs on 14 joint targets sent 50 times a second.</p>
-        <h2>How it learns</h2>
-        <p>Training uses PPO, a standard reinforcement learning method, with 2,048 simulated robots practicing at once. The software is built on <a href="https://github.com/pollen-robotics/microduck_rl">microduck_rl</a> by Pollen Robotics.</p>
-        <p>The simulated motors use a fitted model of the servo, with random delay and battery voltage, so the policy doesn't depend on a perfect robot.</p>
-      </div>
-    </div>
-    <div className="clips">
-      <Clip name="walk" label="Walking forward, in simulation" />
-      <Clip name="push" label="Keeping balance when shoved, in simulation" />
-      <Clip name="skate" label="Skating, in simulation" />
-    </div>
-    <h2>What's not done</h2>
-    <p>These videos are simulations. The simulated joints can still move farther than the real ones, so those limits have to be fixed and retested before the policies are trusted on the robot. A new battery mount, cable routing and safety behaviors are also still on my list.</p>
   </div>
 );
 
@@ -280,7 +221,7 @@ export function Site() {
           {PAGES.map(([key, label]) => (
             <a key={key} href={`#${key}`} aria-current={page === key || (page === "project" && key === "projects") ? "page" : undefined}>{label}<span className="trail" aria-hidden="true"><i /><Plane /></span></a>
           ))}
-          <a className="pill" href={GITHUB}>GitHub ↗</a>
+          <a className="pill" href={RESUME} download>Resume ↓</a>
         </nav>
       </header>
       <main id="main" tabIndex={-1} key={`${page}/${id ?? ""}`}>
@@ -288,19 +229,20 @@ export function Site() {
         {page === "projects" && <ProjectsPage />}
         {page === "experience" && <ExperiencePage />}
         {page === "taekwondo" && <Taekwondo />}
-        {page === "duck" && (PROJECT_PAGES.duck ? <ProjectPage data={PROJECT_PAGES.duck} /> : <Duck />)}
+        {page === "speedcubing" && <ProjectPage data={PROJECT_PAGES.cubing} top />}
         {page === "project" && <ProjectPage data={PROJECT_PAGES[id!]} />}
       </main>
       {page !== "home" && <Airport />}
       <footer>
         <div className="foot-in">
-          <p className="eyebrow marked">Get in touch</p>
-          <p className="foot-row">
-            <a className="foot-pill" href={BUSSCRIPT}>Busscript</a>
-            <a className="foot-icon" href={GITHUB} aria-label="GitHub"><GitHubMark /></a>
-          </p>
+          <p className="eyebrow">Get in touch</p>
+          <ul className="foot-links">
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><a href={LINKEDIN}>linkedin.com/in/vihaankmehta</a></li>
+            <li><a href={GITHUB}>github.com/vihaankmehta</a></li>
+          </ul>
           <div className="foot-base">
-            <span>{new Date().getFullYear()} Vihaan Mehta, San Jose, California</span>
+            <span>Vihaan Mehta | San Jose, California</span>
             <nav aria-label="Footer">{PAGES.map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}</nav>
           </div>
         </div>
